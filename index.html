@@ -1,24 +1,30 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FOAM CUTTING 2-AXIS DEVICE | Sanjivani University</title>
-  <meta name="description" content="Explore the Sanjivani University FOAM CUTTING 2-AXIS DEVICE prototype, its photo-referenced X/Y rack arrangement, visible components and interactive model.">
-  <meta name="keywords" content="Foam Cutting 2-Axis Device, foam cutter prototype, Sanjivani University, Mechanical Engineering, Makerspace, rack mechanism, stepper motor">
+  <meta name="description"
+    content="Explore the Sanjivani University FOAM CUTTING 2-AXIS DEVICE prototype, its photo-referenced X/Y rack arrangement, visible components and interactive model.">
+  <meta name="keywords"
+    content="Foam Cutting 2-Axis Device, foam cutter prototype, Sanjivani University, Mechanical Engineering, Makerspace, rack mechanism, stepper motor">
   <meta name="author" content="Krushna Jamdar, Samiksha Kale, Sanket Gujar, Sujay Jamdar">
 
   <!-- Open Graph / Social Sharing Meta -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="FOAM CUTTING 2-AXIS DEVICE | Makerspace Engineering Project">
-  <meta property="og:description" content="Precision Engineering. Smart Automation. Creative Manufacturing. Sanjivani University Department of Mechanical Engineering.">
+  <meta property="og:description"
+    content="Precision Engineering. Smart Automation. Creative Manufacturing. Sanjivani University Department of Mechanical Engineering.">
   <meta property="og:image" content="public/images/project/complete-prototype.jpg">
   <meta name="theme-color" content="#e9e6df">
 
   <!-- Google Fonts Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/icons/sanjivani-logo.svg">
@@ -40,27 +46,28 @@
   </script>
 
   <script>
-    (() => {
-      const storageKey = 'foam-cutter-theme-v2';
-      let savedTheme = null;
-      let hasSavedTheme = false;
-      try {
-        savedTheme = localStorage.getItem(storageKey);
-        hasSavedTheme = savedTheme === 'dark' || savedTheme === 'light';
-      } catch (error) {
-        console.warn('Theme preference storage is unavailable; using the default light theme.', error);
-      }
+      (() => {
+        const storageKey = 'foam-cutter-theme-v2';
+        let savedTheme = null;
+        let hasSavedTheme = false;
+        try {
+          savedTheme = localStorage.getItem(storageKey);
+          hasSavedTheme = savedTheme === 'dark' || savedTheme === 'light';
+        } catch (error) {
+          console.warn('Theme preference storage is unavailable; using the default light theme.', error);
+        }
 
-      const theme = hasSavedTheme ? savedTheme : 'light';
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.dataset.themeSource = hasSavedTheme ? 'saved' : 'default';
-      document.documentElement.style.colorScheme = theme;
-    })();
+        const theme = hasSavedTheme ? savedTheme : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.themeSource = hasSavedTheme ? 'saved' : 'default';
+        document.documentElement.style.colorScheme = theme;
+      })();
   </script>
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="blueprint-backdrop antialiased">
 
   <!-- Subtle Technical Canvas Layer -->
@@ -74,18 +81,21 @@
       <!-- University & Project Branding -->
       <a href="#hero" class="flex items-center gap-3 group shrink-0">
         <div class="w-11 h-11 rounded-xl surface-well flex items-center justify-center p-1.5 transition-colors">
-          <img src="assets/icons/sanjivani-logo.svg" alt="Sanjivani University Logo" class="w-full h-full object-contain">
+          <img src="assets/icons/sanjivani-logo.svg" alt="Sanjivani University Logo"
+            class="w-full h-full object-contain">
         </div>
         <div>
           <div class="font-outfit font-bold tracking-tight text-base sm:text-lg text-heading flex items-center gap-2">
             FOAM CUTTER <span class="badge-pill badge-accent">2-AXIS</span>
           </div>
-          <div class="brand-subtitle text-[11px] text-muted font-mono tracking-tight">Sanjivani University | Makerspace</div>
+          <div class="brand-subtitle text-[11px] text-muted font-mono tracking-tight">Sanjivani University | Makerspace
+          </div>
         </div>
       </a>
 
       <!-- Desktop Navigation Menu -->
-      <nav class="hidden xl:flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider" aria-label="Primary navigation">
+      <nav class="hidden xl:flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider"
+        aria-label="Primary navigation">
         <a href="#hero" class="nav-link">Home</a>
         <a href="#about" class="nav-link">Project</a>
         <a href="#mechanical" class="nav-link">Mechanical</a>
@@ -100,25 +110,36 @@
 
       <!-- Header Action Buttons -->
       <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <a href="#documentation" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-lg font-mono text-xs font-semibold btn-secondary !py-2 !px-3.5">
+        <a href="#documentation"
+          class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-lg font-mono text-xs font-semibold btn-secondary !py-2 !px-3.5">
           DOCS
         </a>
-        <button id="themeToggle" type="button" class="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">
-          <svg data-theme-icon="light" class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <button id="themeToggle" type="button" class="theme-toggle" aria-label="Toggle color theme"
+          title="Toggle color theme">
+          <svg data-theme-icon="light" class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="4" stroke-width="1.8"></circle>
-            <path stroke-linecap="round" stroke-width="1.8" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+            <path stroke-linecap="round" stroke-width="1.8"
+              d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+            </path>
           </svg>
-          <svg data-theme-icon="dark" class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24" hidden>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z"></path>
+          <svg data-theme-icon="dark" class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24" hidden>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+              d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z"></path>
           </svg>
         </button>
         <span id="themeStatus" class="sr-only" role="status" aria-live="polite"></span>
 
         <!-- Mobile Menu Toggle Button -->
-        <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu" class="xl:hidden p-2 rounded-lg surface-card text-heading hover:text-accent focus:outline-none">
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+          aria-controls="mobileMenu"
+          class="xl:hidden p-2 rounded-lg surface-card text-heading hover:text-accent focus:outline-none">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path id="hamburgerIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            <path id="closeIcon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            <path id="hamburgerIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"></path>
+            <path id="closeIcon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"></path>
           </svg>
         </button>
       </div>
@@ -169,7 +190,8 @@
               <span>Sanjivani University • Mechanical Engineering</span>
             </div>
 
-            <h1 class="font-outfit font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.06] text-heading">
+            <h1
+              class="font-outfit font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.06] text-heading">
               FOAM CUTTING <span class="text-accent">2-AXIS DEVICE</span>
             </h1>
 
@@ -178,24 +200,32 @@
             </p>
 
             <p class="text-body text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              A Sanjivani University Makerspace project developing a compact, two-axis foam-cutting prototype. The photographed build shows perpendicular printed racks, two small motors, a cutting-wire support and control electronics; movement and wire heating have not yet been verified.
+              A Sanjivani University Makerspace project developing a compact, two-axis foam-cutting prototype. The
+              photographed build shows perpendicular printed racks, two small motors, a cutting-wire support and control
+              electronics; movement and wire heating have not yet been verified.
             </p>
 
             <!-- CTA Buttons -->
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
               <a href="#about" class="btn-primary">
                 Explore Project
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
               </a>
 
               <a href="#prototype" class="btn-secondary">
                 View Prototype
-                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                </svg>
               </a>
             </div>
 
             <!-- Key Metrics Bar -->
-            <div class="pt-6 border-t border-[var(--border-subtle)] grid grid-cols-3 gap-4 max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
+            <div
+              class="pt-6 border-t border-[var(--border-subtle)] grid grid-cols-3 gap-4 max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
               <div class="surface-card rounded-xl p-3.5">
                 <div class="font-mono text-lg sm:text-xl font-bold text-heading">
                   2 <span class="text-accent text-sm sm:text-base">AXES</span>
@@ -232,10 +262,17 @@
               </div>
 
               <!-- Machine Render Image with Zoom Lightbox Trigger -->
-              <button type="button" class="w-full text-left relative rounded-xl overflow-hidden cursor-pointer group surface-well block" onclick="openLightbox('public/images/project/complete-prototype.jpg', 'Actual FOAM CUTTING 2-AXIS DEVICE prototype')" aria-label="Expand actual prototype image">
-                <img src="public/images/project/complete-prototype.jpg" alt="Actual partially assembled FOAM CUTTING 2-AXIS DEVICE prototype with perpendicular white printed racks, two motors, a wire support and electronics" loading="eager" fetchpriority="high" decoding="async" class="w-full h-72 sm:h-88 object-contain prototype-photo transform group-hover:scale-[1.02] transition-transform duration-500">
+              <button type="button"
+                class="w-full text-left relative rounded-xl overflow-hidden cursor-pointer group surface-well block"
+                onclick="openLightbox('public/images/project/complete-prototype.jpg', 'Actual FOAM CUTTING 2-AXIS DEVICE prototype')"
+                aria-label="Expand actual prototype image">
+                <img src="public/images/project/complete-prototype.jpg"
+                  alt="Actual partially assembled FOAM CUTTING 2-AXIS DEVICE prototype with perpendicular white printed racks, two motors, a wire support and electronics"
+                  loading="eager" fetchpriority="high" decoding="async"
+                  class="w-full h-72 sm:h-88 object-contain prototype-photo transform group-hover:scale-[1.02] transition-transform duration-500">
 
-                <div class="flex items-center justify-between text-xs font-mono px-3.5 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--surface-card)]">
+                <div
+                  class="flex items-center justify-between text-xs font-mono px-3.5 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--surface-card)]">
                   <span class="text-body">
                     <span class="text-accent font-semibold">STATUS:</span> PARTIALLY ASSEMBLED
                   </span>
@@ -278,17 +315,21 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div class="lg:col-span-8">
-            <button type="button" class="w-full h-full text-left relative rounded-2xl overflow-hidden surface-card surface-card--interactive cursor-pointer group flex flex-col"
-                    onclick="openLightbox('public/images/project/complete-prototype.jpg', 'Actual FOAM CUTTING 2-AXIS DEVICE prototype')"
-                    aria-label="Expand actual prototype photo">
-              <div class="flex-1 min-h-[360px] sm:min-h-[420px] w-full surface-well flex items-center justify-center overflow-hidden">
+            <button type="button"
+              class="w-full h-full text-left relative rounded-2xl overflow-hidden surface-card surface-card--interactive cursor-pointer group flex flex-col"
+              onclick="openLightbox('public/images/project/complete-prototype.jpg', 'Actual FOAM CUTTING 2-AXIS DEVICE prototype')"
+              aria-label="Expand actual prototype photo">
+              <div
+                class="flex-1 min-h-[360px] sm:min-h-[420px] w-full surface-well flex items-center justify-center overflow-hidden">
                 <img src="public/images/project/complete-prototype.jpg"
-                     alt="Actual white 3D-printed parts on the FOAM CUTTING 2-AXIS DEVICE prototype"
-                     loading="lazy" decoding="async"
-                     class="w-full h-full max-h-[460px] object-contain prototype-photo transform group-hover:scale-[1.02] transition-transform duration-500">
+                  alt="Actual white 3D-printed parts on the FOAM CUTTING 2-AXIS DEVICE prototype" loading="lazy"
+                  decoding="async"
+                  class="w-full h-full max-h-[460px] object-contain prototype-photo transform group-hover:scale-[1.02] transition-transform duration-500">
               </div>
-              <div class="w-full flex items-center justify-between px-5 py-3.5 border-t border-[var(--border-subtle)] bg-[var(--surface-card)]">
-                <span class="font-mono text-xs text-body"><span class="text-accent font-semibold">PROJECT PHOTO</span> // REAL ASSEMBLY</span>
+              <div
+                class="w-full flex items-center justify-between px-5 py-3.5 border-t border-[var(--border-subtle)] bg-[var(--surface-card)]">
+                <span class="font-mono text-xs text-body"><span class="text-accent font-semibold">PROJECT PHOTO</span>
+                  // REAL ASSEMBLY</span>
                 <span class="font-mono text-xs text-accent font-bold">EXPAND ⤢</span>
               </div>
             </button>
@@ -298,15 +339,23 @@
             <div class="p-6 rounded-2xl surface-card">
               <h3 class="font-outfit font-bold text-xl text-heading mb-3">Real Prototype Status</h3>
               <p class="text-body text-sm leading-relaxed">
-                "The FOAM CUTTING 2-AXIS DEVICE is a Makerspace engineering project exploring a compact X/Y rack arrangement, stepper motors and electronic control components. Movement and cutting performance are not yet verified."
+                "The FOAM CUTTING 2-AXIS DEVICE is a Makerspace engineering project exploring a compact X/Y rack
+                arrangement, stepper motors and electronic control components. Movement and cutting performance are not
+                yet verified."
               </p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 flex-1">
-              <div class="px-4 py-3.5 rounded-xl surface-card font-mono text-xs text-body flex items-center gap-3"><span class="badge-pill badge-accent">01</span> <span>Mechanical Structure</span></div>
-              <div class="px-4 py-3.5 rounded-xl surface-card font-mono text-xs text-body flex items-center gap-3"><span class="badge-pill badge-accent">02</span> <span>Stepper Motor Arrangement</span></div>
-              <div class="px-4 py-3.5 rounded-xl surface-card font-mono text-xs text-body flex items-center gap-3"><span class="badge-pill badge-accent">03</span> <span>CNC Control Electronics</span></div>
-              <div class="px-4 py-3.5 rounded-xl surface-card font-mono text-xs text-body flex items-center gap-3"><span class="badge-pill badge-accent">04</span> <span>Rack-Based Movement</span></div>
-              <div class="px-4 py-3.5 rounded-xl surface-card font-mono text-xs text-body flex items-center gap-3 sm:col-span-2 lg:col-span-1"><span class="badge-pill badge-accent">05</span> <span>Power Supply Arrangement</span></div>
+              <div class="px-4 py-3.5 rounded-xl surface-card font-mono text-xs text-body flex items-center gap-3"><span
+                  class="badge-pill badge-accent">01</span> <span>Mechanical Structure</span></div>
+              <div class="px-4 py-3.5 rounded-xl surface-card font-mono text-xs text-body flex items-center gap-3"><span
+                  class="badge-pill badge-accent">02</span> <span>Stepper Motor Arrangement</span></div>
+              <div class="px-4 py-3.5 rounded-xl surface-card font-mono text-xs text-body flex items-center gap-3"><span
+                  class="badge-pill badge-accent">03</span> <span>CNC Control Electronics</span></div>
+              <div class="px-4 py-3.5 rounded-xl surface-card font-mono text-xs text-body flex items-center gap-3"><span
+                  class="badge-pill badge-accent">04</span> <span>Rack-Based Movement</span></div>
+              <div
+                class="px-4 py-3.5 rounded-xl surface-card font-mono text-xs text-body flex items-center gap-3 sm:col-span-2 lg:col-span-1">
+                <span class="badge-pill badge-accent">05</span> <span>Power Supply Arrangement</span></div>
             </div>
           </div>
         </div>
@@ -322,7 +371,8 @@
           <div class="section-eyebrow">Section B // Project Overview</div>
           <h2 class="section-title">About the Project</h2>
           <p class="section-lead">
-            An undergraduate mechanical engineering project exploring rack-based movement, stepper motors and controller electronics for a compact foam-cutting concept.
+            An undergraduate mechanical engineering project exploring rack-based movement, stepper motors and controller
+            electronics for a compact foam-cutting concept.
           </p>
         </div>
 
@@ -332,59 +382,80 @@
           <!-- Card 1 -->
           <div class="p-7 rounded-2xl surface-card surface-card--interactive group">
             <div class="w-11 h-11 rounded-xl badge-accent flex items-center justify-center mb-5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
             </div>
             <h3 class="font-outfit font-bold text-xl text-heading mb-2.5 group-hover:text-accent transition-colors">
               What is a 2-Axis Foam Cutting Device?
             </h3>
             <p class="text-body leading-relaxed text-sm sm:text-base">
-              The project explores two perpendicular axes of motion (X and Y) for a compact foam-cutting prototype. The photographed assembly is partial; axis travel, wire heating and cutting performance have not been verified.
+              The project explores two perpendicular axes of motion (X and Y) for a compact foam-cutting prototype. The
+              photographed assembly is partial; axis travel, wire heating and cutting performance have not been
+              verified.
             </p>
           </div>
 
           <!-- Card 2 -->
           <div class="p-7 rounded-2xl surface-card surface-card--interactive group">
             <div class="w-11 h-11 rounded-xl badge-accent flex items-center justify-center mb-5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
             </div>
             <h3 class="font-outfit font-bold text-xl text-heading mb-2.5 group-hover:text-accent transition-colors">
               Why Was It Developed?
             </h3>
             <p class="text-body leading-relaxed text-sm sm:text-base">
-              Industrial CNC routers can be costly and oversized for a teaching lab, while hand cutting can be difficult to repeat. This project explores a compact, accessible approach for learning about automated foam cutting and prototyping.
+              Industrial CNC routers can be costly and oversized for a teaching lab, while hand cutting can be difficult
+              to repeat. This project explores a compact, accessible approach for learning about automated foam cutting
+              and prototyping.
             </p>
           </div>
 
           <!-- Card 3 -->
           <div class="p-7 rounded-2xl surface-card surface-card--interactive group">
             <div class="w-11 h-11 rounded-xl badge-accent flex items-center justify-center mb-5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
             </div>
             <h3 class="font-outfit font-bold text-xl text-heading mb-2.5 group-hover:text-accent transition-colors">
               How Does It Work?
             </h3>
             <p class="text-body leading-relaxed text-sm sm:text-base">
-              In the intended system, controller signals drive stepper motors and a mechanical transmission converts rotation into linear travel. The prototype photograph shows a CNC shield, plug-in driver modules, motors and racks; exact wiring, axis mapping and motion performance have not been verified.
+              In the intended system, controller signals drive stepper motors and a mechanical transmission converts
+              rotation into linear travel. The prototype photograph shows a CNC shield, plug-in driver modules, motors
+              and racks; exact wiring, axis mapping and motion performance have not been verified.
             </p>
           </div>
 
           <!-- Card 4 -->
           <div class="p-7 rounded-2xl surface-card surface-card--interactive group">
             <div class="w-11 h-11 rounded-xl badge-emerald flex items-center justify-center mb-5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
             </div>
-            <h3 class="font-outfit font-bold text-xl text-heading mb-2.5 group-hover:text-emerald-tone transition-colors">
+            <h3
+              class="font-outfit font-bold text-xl text-heading mb-2.5 group-hover:text-emerald-tone transition-colors">
               What Makes It Useful?
             </h3>
             <p class="text-body leading-relaxed text-sm sm:text-base">
-              The intended system aims to reduce manual effort and improve repeatability compared with hand cutting. Smooth edges, reduced material waste, cost savings and cutting time have not been established by the partially assembled prototype.
+              The intended system aims to reduce manual effort and improve repeatability compared with hand cutting.
+              Smooth edges, reduced material waste, cost savings and cutting time have not been established by the
+              partially assembled prototype.
             </p>
           </div>
 
         </div>
 
         <!-- Sanjivani University Makerspace Commitment Callout -->
-        <div class="mt-8 p-6 rounded-2xl surface-card--highlight flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+        <div
+          class="mt-8 p-6 rounded-2xl surface-card--highlight flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div class="flex items-center gap-4">
             <div class="w-12 h-12 rounded-xl badge-accent flex items-center justify-center shrink-0">
               <span class="font-mono font-bold text-base">SU</span>
@@ -410,7 +481,8 @@
           <div class="section-eyebrow section-eyebrow--rose">Section C // Challenges Addressed</div>
           <h2 class="section-title">Problem Statement</h2>
           <p class="section-lead">
-            Manual foam fabrication suffers from inherent operational flaws that limit its viability in modern engineering education and precision prototyping.
+            Manual foam fabrication suffers from inherent operational flaws that limit its viability in modern
+            engineering education and precision prototyping.
           </p>
         </div>
 
@@ -421,7 +493,8 @@
             <div class="text-rose-tone font-mono text-xs font-bold tracking-widest mb-2">LIMITATION 01</div>
             <h3 class="font-outfit font-bold text-lg text-heading mb-2">High Manual Effort</h3>
             <p class="text-body text-sm leading-relaxed">
-              Cutting foam by hand using utility knives or freehand hot-wire wands requires prolonged physical exertion, steady hands, and continuous concentration, leading to physical fatigue and operator strain.
+              Cutting foam by hand using utility knives or freehand hot-wire wands requires prolonged physical exertion,
+              steady hands, and continuous concentration, leading to physical fatigue and operator strain.
             </p>
           </div>
 
@@ -429,7 +502,8 @@
             <div class="text-rose-tone font-mono text-xs font-bold tracking-widest mb-2">LIMITATION 02</div>
             <h3 class="font-outfit font-bold text-lg text-heading mb-2">Time-Consuming Operation</h3>
             <p class="text-body text-sm leading-relaxed">
-              Fabricating complex contours or multi-layered architectural forms manually takes hours of slow tracing and repetitive trimming, slowing down rapid engineering design cycles.
+              Fabricating complex contours or multi-layered architectural forms manually takes hours of slow tracing and
+              repetitive trimming, slowing down rapid engineering design cycles.
             </p>
           </div>
 
@@ -437,7 +511,8 @@
             <div class="text-rose-tone font-mono text-xs font-bold tracking-widest mb-2">LIMITATION 03</div>
             <h3 class="font-outfit font-bold text-lg text-heading mb-2">Difficulty Achieving Accurate Shapes</h3>
             <p class="text-body text-sm leading-relaxed">
-              Achieving true perpendicular bevels, smooth curves, aerofoil profiles, and strict dimensional tolerances is virtually impossible with freehand tools due to hand tremor and wire deflection.
+              Achieving true perpendicular bevels, smooth curves, aerofoil profiles, and strict dimensional tolerances
+              is virtually impossible with freehand tools due to hand tremor and wire deflection.
             </p>
           </div>
 
@@ -445,7 +520,8 @@
             <div class="text-rose-tone font-mono text-xs font-bold tracking-widest mb-2">LIMITATION 04</div>
             <h3 class="font-outfit font-bold text-lg text-heading mb-2">Material Wastage &amp; Scorching</h3>
             <p class="text-body text-sm leading-relaxed">
-              Inconsistent manual feed rates cause localized overheating, resulting in melted voids, scorched edges, or jagged tears that ruin expensive foam stock and increase scrap rates.
+              Inconsistent manual feed rates cause localized overheating, resulting in melted voids, scorched edges, or
+              jagged tears that ruin expensive foam stock and increase scrap rates.
             </p>
           </div>
 
@@ -453,7 +529,8 @@
             <div class="text-rose-tone font-mono text-xs font-bold tracking-widest mb-2">LIMITATION 05</div>
             <h3 class="font-outfit font-bold text-lg text-heading mb-2">Limited Repeatability</h3>
             <p class="text-body text-sm leading-relaxed">
-              Manual cutting cannot reproduce identical parts. When batch manufacturing aerodynamic components or uniform packaging trays, human variability causes unacceptable component differences.
+              Manual cutting cannot reproduce identical parts. When batch manufacturing aerodynamic components or
+              uniform packaging trays, human variability causes unacceptable component differences.
             </p>
           </div>
 
@@ -463,10 +540,12 @@
               <div class="text-accent font-mono text-xs font-bold tracking-widest mb-2">THE 2-AXIS CONCEPT</div>
               <h3 class="font-outfit font-bold text-lg text-heading mb-2">Automated CNC Precision</h3>
               <p class="text-body text-sm leading-relaxed">
-                The design objective is to automate foam cutting with controlled motion. Repeatability, cutting performance and accuracy will be established through testing rather than assumed.
+                The design objective is to automate foam cutting with controlled motion. Repeatability, cutting
+                performance and accuracy will be established through testing rather than assumed.
               </p>
             </div>
-            <div class="mt-5 pt-3 border-t border-[var(--border-subtle)] font-mono text-xs text-accent flex items-center justify-between">
+            <div
+              class="mt-5 pt-3 border-t border-[var(--border-subtle)] font-mono text-xs text-accent flex items-center justify-between">
               <span class="text-muted">ACCURACY BOOST</span>
               <span class="font-bold">DIGITALLY CONTROLLED</span>
             </div>
@@ -485,7 +564,8 @@
           <div class="section-eyebrow">Section D // Engineering Goals</div>
           <h2 class="section-title">Project Objectives</h2>
           <p class="section-lead">
-            The project was designed with six fundamental milestones to make digital fabrication accessible, reliable, and economical.
+            The project was designed with six fundamental milestones to make digital fabrication accessible, reliable,
+            and economical.
           </p>
         </div>
 
@@ -497,7 +577,8 @@
               Develop an Affordable CNC Foam Cutter
             </h3>
             <p class="text-body text-sm leading-relaxed">
-              Develop a compact two-axis foam-cutting prototype using accessible mechanical and electronic components. Rigidity and performance remain to be evaluated.
+              Develop a compact two-axis foam-cutting prototype using accessible mechanical and electronic components.
+              Rigidity and performance remain to be evaluated.
             </p>
           </div>
 
@@ -507,7 +588,8 @@
               Automate Cutting Movements
             </h3>
             <p class="text-body text-sm leading-relaxed">
-              Explore coordinated movement along two perpendicular axes, X and Y. Motion mapping and firmware operation remain to be verified against the photographed hardware.
+              Explore coordinated movement along two perpendicular axes, X and Y. Motion mapping and firmware operation
+              remain to be verified against the photographed hardware.
             </p>
           </div>
 
@@ -517,7 +599,8 @@
               Improve Cutting Accuracy
             </h3>
             <p class="text-body text-sm leading-relaxed">
-              Develop and evaluate the rack-and-pinion motion and stepper-motor arrangement. Backlash, positioning accuracy and cut quality remain to be tested on the assembled device.
+              Develop and evaluate the rack-and-pinion motion and stepper-motor arrangement. Backlash, positioning
+              accuracy and cut quality remain to be tested on the assembled device.
             </p>
           </div>
 
@@ -527,7 +610,8 @@
               Reduce Manual Effort
             </h3>
             <p class="text-body text-sm leading-relaxed">
-              Transition operators from laborious manual carving to digital machine supervision, substantially cutting fabrication fatigue.
+              Transition operators from laborious manual carving to digital machine supervision, substantially cutting
+              fabrication fatigue.
             </p>
           </div>
 
@@ -537,7 +621,8 @@
               Minimize Material Wastage
             </h3>
             <p class="text-body text-sm leading-relaxed">
-              Calibrate cutting speeds and wire temperature to achieve optimal thermal kerf, reducing scrap parts and raw material expenses.
+              Calibrate cutting speeds and wire temperature to achieve optimal thermal kerf, reducing scrap parts and
+              raw material expenses.
             </p>
           </div>
 
@@ -564,30 +649,36 @@
           <div class="section-eyebrow">Section E // Kinematics &amp; Operation</div>
           <h2 class="section-title">Working Principle</h2>
           <p class="section-lead">
-            The project explores two perpendicular X/Y movements using the rack-and-motor arrangement visible in the prototype photograph. The assembly is partial, and its movement, controller mapping and wire heating are not verified.
+            The project explores two perpendicular X/Y movements using the rack-and-motor arrangement visible in the
+            prototype photograph. The assembly is partial, and its movement, controller mapping and wire heating are not
+            verified.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="p-7 rounded-2xl surface-card">
             <div class="flex items-center justify-between mb-4">
-              <span class="w-10 h-10 rounded-lg badge-accent flex items-center justify-center font-mono font-bold text-base">X</span>
+              <span
+                class="w-10 h-10 rounded-lg badge-accent flex items-center justify-center font-mono font-bold text-base">X</span>
               <span class="text-xs font-mono text-muted">LATERAL MOTION</span>
             </div>
             <h3 class="font-outfit font-bold text-xl text-heading mb-2">X-Axis Movement</h3>
             <p class="text-body text-sm leading-relaxed">
-              Intended horizontal left and right movement of the cutting mechanism. Complete X-axis travel has not yet been verified on the assembled prototype.
+              Intended horizontal left and right movement of the cutting mechanism. Complete X-axis travel has not yet
+              been verified on the assembled prototype.
             </p>
           </div>
 
           <div class="p-7 rounded-2xl surface-card">
             <div class="flex items-center justify-between mb-4">
-              <span class="w-10 h-10 rounded-lg badge-emerald flex items-center justify-center font-mono font-bold text-base">Y</span>
+              <span
+                class="w-10 h-10 rounded-lg badge-emerald flex items-center justify-center font-mono font-bold text-base">Y</span>
               <span class="text-xs font-mono text-muted">HORIZONTAL MOTION</span>
             </div>
             <h3 class="font-outfit font-bold text-xl text-heading mb-2">Y-Axis Movement</h3>
             <p class="text-body text-sm leading-relaxed">
-              Intended horizontal front and back movement on the base/work plane. The physical mechanism assigned to this axis remains to be confirmed through assembly and testing.
+              Intended horizontal front and back movement on the base/work plane. The physical mechanism assigned to
+              this axis remains to be confirmed through assembly and testing.
             </p>
           </div>
         </div>
@@ -603,20 +694,27 @@
           <div class="section-eyebrow">Mechanical Design</div>
           <h2 class="section-title">Mechanical Design &amp; Movement System</h2>
           <p class="section-lead">
-            The photo shows perpendicular rack members and two motors arranged as a two-axis concept. Their axis mapping and travel remain unverified on this partially assembled build.
+            The photo shows perpendicular rack members and two motors arranged as a two-axis concept. Their axis mapping
+            and travel remain unverified on this partially assembled build.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <button type="button" class="lg:col-span-6 rounded-2xl overflow-hidden surface-card surface-card--interactive cursor-pointer text-left" onclick="openLightbox('public/images/project/complete-prototype.jpg', 'Actual prototype showing printed structure and rack-based motion parts')" aria-label="Expand mechanical prototype image">
-            <img src="public/images/project/complete-prototype.jpg" alt="Actual partially assembled prototype showing white printed frame pieces, rack components and stepper motors" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-contain prototype-photo">
+          <button type="button"
+            class="lg:col-span-6 rounded-2xl overflow-hidden surface-card surface-card--interactive cursor-pointer text-left"
+            onclick="openLightbox('public/images/project/complete-prototype.jpg', 'Actual prototype showing printed structure and rack-based motion parts')"
+            aria-label="Expand mechanical prototype image">
+            <img src="public/images/project/complete-prototype.jpg"
+              alt="Actual partially assembled prototype showing white printed frame pieces, rack components and stepper motors"
+              loading="lazy" decoding="async" class="w-full aspect-[4/3] object-contain prototype-photo">
           </button>
 
           <div class="lg:col-span-6 space-y-4">
             <div class="p-6 rounded-2xl surface-card">
               <h3 class="font-outfit font-bold text-xl text-heading mb-2">Rack-Based Motion</h3>
               <p class="text-body text-sm leading-relaxed">
-                The prototype photo shows toothed printed rack members and stepper motors. Rack travel, pinion engagement and repeatability remain to be tested. No travel or accuracy figures are claimed.
+                The prototype photo shows toothed printed rack members and stepper motors. Rack travel, pinion
+                engagement and repeatability remain to be tested. No travel or accuracy figures are claimed.
               </p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -630,7 +728,9 @@
               </div>
             </div>
             <p class="text-muted text-sm leading-relaxed px-1">
-              Stepper rotation is intended to drive mechanical travel through the selected motion mechanism. A resistance wire is visible in the prototype photograph; its material, heating circuit and cutting operation are not yet verified here.
+              Stepper rotation is intended to drive mechanical travel through the selected motion mechanism. A
+              resistance wire is visible in the prototype photograph; its material, heating circuit and cutting
+              operation are not yet verified here.
             </p>
           </div>
         </div>
@@ -648,13 +748,20 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          <button type="button" class="solidworks-assembly-card lg:col-span-8 w-full text-left rounded-2xl surface-card surface-card--interactive overflow-hidden" onclick="openLightbox('public/images/project/solidworks-3d-assembly.png', '3D CAD Assembly – SOLIDWORKS')" aria-label="View larger image: 3D CAD Assembly – SOLIDWORKS">
+          <button type="button"
+            class="solidworks-assembly-card lg:col-span-8 w-full text-left rounded-2xl surface-card surface-card--interactive overflow-hidden"
+            onclick="openLightbox('public/images/project/solidworks-3d-assembly.png', '3D CAD Assembly – SOLIDWORKS')"
+            aria-label="View larger image: 3D CAD Assembly – SOLIDWORKS">
             <figure class="m-0">
               <span class="block relative overflow-hidden surface-well border-0">
-                <img src="public/images/project/solidworks-3d-assembly.png" alt="SOLIDWORKS isometric assembly screenshot of the Foam Cutting 2-Axis Device" width="613" height="480" loading="lazy" decoding="async" class="solidworks-assembly-image">
-                <span class="absolute bottom-4 right-4 badge-pill badge-accent bg-[var(--surface-card)]">CLICK TO ZOOM ⤢</span>
+                <img src="public/images/project/solidworks-3d-assembly.png"
+                  alt="SOLIDWORKS isometric assembly screenshot of the Foam Cutting 2-Axis Device" width="613"
+                  height="480" loading="lazy" decoding="async" class="solidworks-assembly-image">
+                <span class="absolute bottom-4 right-4 badge-pill badge-accent bg-[var(--surface-card)]">CLICK TO ZOOM
+                  ⤢</span>
               </span>
-              <figcaption class="block px-5 py-4 sm:px-6 border-t border-[var(--border-subtle)] font-outfit font-bold text-heading text-lg">
+              <figcaption
+                class="block px-5 py-4 sm:px-6 border-t border-[var(--border-subtle)] font-outfit font-bold text-heading text-lg">
                 3D CAD Assembly – SOLIDWORKS
               </figcaption>
             </figure>
@@ -664,7 +771,9 @@
             <div class="font-mono text-xs text-accent font-semibold mb-2">CAD REFERENCE</div>
             <h3 class="font-outfit font-bold text-xl text-heading mb-3">Assembly Design</h3>
             <p class="text-body text-sm sm:text-base leading-relaxed">
-              The complete 3D assembly of our Foam Cutting 2-Axis Device was designed using SOLIDWORKS. The assembly represents the actual mechanical structure, including the frame, linear motion system, motor arrangement, and cutting mechanism.
+              The complete 3D assembly of our Foam Cutting 2-Axis Device was designed using SOLIDWORKS. The assembly
+              represents the actual mechanical structure, including the frame, linear motion system, motor arrangement,
+              and cutting mechanism.
             </p>
           </div>
         </div>
@@ -678,7 +787,7 @@
       <div class="max-w-7xl mx-auto">
         <div class="section-header">
           <div class="section-eyebrow">Hardware Showcase // Prototype Demo</div>
-          <h2 class="section-title">Prototype Demonstration Video</h2>
+          <h2 class="section-title">SolidWorks Assembly - Working Demonstration</h2>
           <p class="section-lead">
             Watch the recorded demonstration of the Foam Cutting 2-Axis Device physical prototype setup.
           </p>
@@ -687,14 +796,16 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           <div class="lg:col-span-8">
             <div class="video-stage">
-              <div class="flex items-center justify-between px-4 py-2.5 border-b border-slate-800 bg-slate-950/90 font-mono text-xs text-slate-300">
+              <div
+                class="flex items-center justify-between px-4 py-2.5 border-b border-slate-800 bg-slate-950/90 font-mono text-xs text-slate-300">
                 <span class="flex items-center gap-2">
                   <span class="w-2 h-2 rounded-full bg-sky-400"></span>
                   <span>VIDEO // Demo.mp4</span>
                 </span>
                 <span class="text-slate-400">2-AXIS PROTOTYPE</span>
               </div>
-              <video controls preload="metadata" playsinline poster="public/images/project/complete-prototype.jpg" aria-label="Foam Cutting 2-Axis Device prototype demonstration video">
+              <video controls preload="metadata" playsinline poster="public/images/project/complete-prototype.jpg"
+                aria-label="Foam Cutting 2-Axis Device prototype demonstration video">
                 <source src="Demo.mp4" type="video/mp4">
                 Your browser does not support HTML5 video playback.
                 <a href="Demo.mp4" class="underline text-sky-400">Download Demo.mp4</a>.
@@ -707,7 +818,8 @@
               <div class="font-mono text-xs text-accent font-semibold mb-2">RECORDED BUILD VIEW</div>
               <h3 class="font-outfit font-bold text-xl text-heading mb-3">Device Walkthrough</h3>
               <p class="text-body text-sm sm:text-base leading-relaxed">
-                This clip presents the physical 2-axis prototype alongside its printed structural frame, perpendicular rack arrangement, stepper motors, and connected control electronics.
+                This clip presents the physical 2-axis prototype alongside its printed structural frame, perpendicular
+                rack arrangement, stepper motors, and connected control electronics.
               </p>
             </div>
             <div class="p-5 rounded-2xl surface-card space-y-2.5">
@@ -715,7 +827,8 @@
                 <span class="text-muted">MEDIA FILE</span>
                 <span class="text-heading font-semibold">Demo.mp4</span>
               </div>
-              <div class="flex items-center justify-between font-mono text-xs pt-2 border-t border-[var(--border-subtle)]">
+              <div
+                class="flex items-center justify-between font-mono text-xs pt-2 border-t border-[var(--border-subtle)]">
                 <span class="text-muted">PLAYBACK</span>
                 <span class="text-accent font-semibold">MP4 • HTML5 CONTROLS</span>
               </div>
@@ -734,7 +847,8 @@
           <div class="section-eyebrow">Section F // Hardware Architecture</div>
           <h2 class="section-title">ELECTRONICS &amp; CONTROL SYSTEM</h2>
           <p class="section-lead">
-            Components below are identified from the uploaded prototype photograph. Only labels readable in the image are stated; unverified model ratings and wiring are intentionally omitted.
+            Components below are identified from the uploaded prototype photograph. Only labels readable in the image
+            are stated; unverified model ratings and wiring are intentionally omitted.
           </p>
         </div>
 
@@ -745,7 +859,10 @@
           <div class="p-6 rounded-2xl surface-card surface-card--interactive group flex flex-col justify-between">
             <div>
               <div class="h-44 rounded-xl surface-well overflow-hidden mb-5">
-                <img src="public/images/project/controller-electronics.jpg" alt="Controller board of unverified model, CNC shield and plug-in driver modules in the actual prototype" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="public/images/project/controller-electronics.jpg"
+                  alt="Controller board of unverified model, CNC shield and plug-in driver modules in the actual prototype"
+                  loading="lazy" decoding="async"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               </div>
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="font-mono text-xs text-accent font-bold">CONTROLLER</span>
@@ -755,10 +872,12 @@
                 Controller Board (Model Unverified)
               </h3>
               <p class="text-body text-sm leading-relaxed mb-4">
-                A blue controller board is visible beside the CNC shield. Its board model, configured firmware and wiring are not confirmed by the photograph.
+                A blue controller board is visible beside the CNC shield. Its board model, configured firmware and
+                wiring are not confirmed by the photograph.
               </p>
             </div>
-            <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
+            <div
+              class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
               <span class="text-muted">Purpose</span>
               <span class="text-heading font-bold">CONTROL</span>
             </div>
@@ -768,7 +887,10 @@
           <div class="p-6 rounded-2xl surface-card surface-card--interactive group flex flex-col justify-between">
             <div>
               <div class="h-44 rounded-xl surface-well overflow-hidden mb-5">
-                <img src="public/images/project/stepper-rack.jpg" alt="28BYJ-48 stepper motor beside a printed rack in the actual prototype" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="public/images/project/stepper-rack.jpg"
+                  alt="28BYJ-48 stepper motor beside a printed rack in the actual prototype" loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               </div>
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="font-mono text-xs text-accent font-bold">ACTUATION</span>
@@ -778,10 +900,12 @@
                 28BYJ-48 Stepper Motors
               </h3>
               <p class="text-body text-sm leading-relaxed mb-4">
-                Two small motors are visible beside the rack components. One motor label reads 28BYJ-48 5VDC; the second motor model and motion allocation require verification.
+                Two small motors are visible beside the rack components. One motor label reads 28BYJ-48 5VDC; the second
+                motor model and motion allocation require verification.
               </p>
             </div>
-            <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
+            <div
+              class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
               <span class="text-muted">Purpose</span>
               <span class="text-heading font-bold">ROTARY MOTION</span>
             </div>
@@ -791,7 +915,10 @@
           <div class="p-6 rounded-2xl surface-card surface-card--interactive group flex flex-col justify-between">
             <div>
               <div class="h-44 rounded-xl surface-well overflow-hidden mb-5">
-                <img src="public/images/project/controller-electronics.jpg" alt="Plug-in stepper driver modules installed on the actual CNC shield; exact module model is unverified" loading="lazy" decoding="async" class="w-full h-full object-cover object-left group-hover:scale-105 transition-transform duration-500">
+                <img src="public/images/project/controller-electronics.jpg"
+                  alt="Plug-in stepper driver modules installed on the actual CNC shield; exact module model is unverified"
+                  loading="lazy" decoding="async"
+                  class="w-full h-full object-cover object-left group-hover:scale-105 transition-transform duration-500">
               </div>
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="font-mono text-xs text-accent font-bold">POWER DRIVER</span>
@@ -801,10 +928,12 @@
                 Motor Driver Modules
               </h3>
               <p class="text-body text-sm leading-relaxed mb-4">
-                Motor driver modules interface controller signals with the stepper motors. Exact board ratings and wiring arrangements should be checked before specifying electrical limits.
+                Motor driver modules interface controller signals with the stepper motors. Exact board ratings and
+                wiring arrangements should be checked before specifying electrical limits.
               </p>
             </div>
-            <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
+            <div
+              class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
               <span class="text-muted">Purpose</span>
               <span class="text-heading font-bold">MOTOR INTERFACE</span>
             </div>
@@ -814,7 +943,10 @@
           <div class="p-6 rounded-2xl surface-card surface-card--interactive group flex flex-col justify-between">
             <div>
               <div class="h-44 rounded-xl surface-well overflow-hidden mb-5">
-                <img src="public/images/project/controller-electronics.jpg" alt="Red CNC shield visible beneath plug-in driver modules in the prototype" loading="lazy" decoding="async" class="w-full h-full object-cover object-left group-hover:scale-105 transition-transform duration-500">
+                <img src="public/images/project/controller-electronics.jpg"
+                  alt="Red CNC shield visible beneath plug-in driver modules in the prototype" loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover object-left group-hover:scale-105 transition-transform duration-500">
               </div>
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="font-mono text-xs text-accent font-bold">CONTROL INTERFACE</span>
@@ -824,10 +956,12 @@
                 CNC Shield
               </h3>
               <p class="text-body text-sm leading-relaxed mb-4">
-                The red board marked “CNC SHIELD” is visible in the photo. It provides the physical board layout for the installed driver modules; pin mapping and operation are not assumed.
+                The red board marked “CNC SHIELD” is visible in the photo. It provides the physical board layout for the
+                installed driver modules; pin mapping and operation are not assumed.
               </p>
             </div>
-            <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
+            <div
+              class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
               <span class="text-muted">Purpose</span>
               <span class="text-heading font-bold">DRIVER CARRIER</span>
             </div>
@@ -837,7 +971,10 @@
           <div class="p-6 rounded-2xl surface-card surface-card--interactive group flex flex-col justify-between">
             <div>
               <div class="h-44 rounded-xl surface-well overflow-hidden mb-5">
-                <img src="public/images/project/cutting-wire-assembly.jpg" alt="White 3D-printed supports and rack components in the actual prototype" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="public/images/project/cutting-wire-assembly.jpg"
+                  alt="White 3D-printed supports and rack components in the actual prototype" loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               </div>
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="font-mono text-xs text-accent font-bold">STRUCTURE</span>
@@ -847,10 +984,13 @@
                 Printed Mechanical Structure
               </h3>
               <p class="text-body text-sm leading-relaxed mb-4">
-                The partially assembled structure uses 3D-printed parts and rack-based motion components. The visible arrangement establishes the intended frame and movement direction, while assembly alignment remains in progress.
+                The partially assembled structure uses 3D-printed parts and rack-based motion components. The visible
+                arrangement establishes the intended frame and movement direction, while assembly alignment remains in
+                progress.
               </p>
             </div>
-            <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
+            <div
+              class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
               <span class="text-muted">Purpose</span>
               <span class="text-heading font-bold">SUPPORT</span>
             </div>
@@ -860,7 +1000,10 @@
           <div class="p-6 rounded-2xl surface-card surface-card--interactive group flex flex-col justify-between">
             <div>
               <div class="h-44 rounded-xl surface-well overflow-hidden mb-5">
-                <img src="public/images/project/stepper-rack.jpg" alt="Printed rack and stepper motor arrangement from the actual prototype" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="public/images/project/stepper-rack.jpg"
+                  alt="Printed rack and stepper motor arrangement from the actual prototype" loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               </div>
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="font-mono text-xs text-accent font-bold">MECHANICAL DRIVE</span>
@@ -870,10 +1013,12 @@
                 Rack-Based Movement
               </h3>
               <p class="text-body text-sm leading-relaxed mb-4">
-                The prototype uses printed toothed rack components beside stepper motors. Their exact engagement, travel, backlash and axis assignment require physical testing.
+                The prototype uses printed toothed rack components beside stepper motors. Their exact engagement,
+                travel, backlash and axis assignment require physical testing.
               </p>
             </div>
-            <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
+            <div
+              class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
               <span class="text-muted">Purpose</span>
               <span class="text-heading font-bold">LINEAR MOTION</span>
             </div>
@@ -883,7 +1028,10 @@
           <div class="p-6 rounded-2xl surface-card surface-card--interactive group flex flex-col justify-between">
             <div>
               <div class="h-44 rounded-xl surface-well overflow-hidden mb-5">
-                <img src="public/images/project/cutting-wire-assembly.jpg" alt="Thin wire visibly spanning the prototype's printed cutting supports; heating is not verified" loading="lazy" decoding="async" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                <img src="public/images/project/cutting-wire-assembly.jpg"
+                  alt="Thin wire visibly spanning the prototype's printed cutting supports; heating is not verified"
+                  loading="lazy" decoding="async"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
               </div>
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="font-mono text-xs text-amber-tone font-bold">THERMAL ELEMENT</span>
@@ -893,10 +1041,12 @@
                 Cutting Wire Assembly
               </h3>
               <p class="text-body text-sm leading-relaxed mb-4">
-                A thin wire is visible between the printed supports. Its material, temperature and electrical heating state cannot be confirmed from the photograph.
+                A thin wire is visible between the printed supports. Its material, temperature and electrical heating
+                state cannot be confirmed from the photograph.
               </p>
             </div>
-            <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
+            <div
+              class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
               <span class="text-muted">Heating Status</span>
               <span class="text-amber-tone font-bold">TO BE VERIFIED</span>
             </div>
@@ -906,7 +1056,10 @@
           <div class="p-6 rounded-2xl surface-card surface-card--interactive group flex flex-col justify-between">
             <div>
               <div class="h-44 rounded-xl surface-well overflow-hidden mb-5">
-                <img src="public/images/project/power-wiring.jpg" alt="Battery pack and adjacent power-control board visible in the actual prototype" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="public/images/project/power-wiring.jpg"
+                  alt="Battery pack and adjacent power-control board visible in the actual prototype" loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               </div>
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="font-mono text-xs text-accent font-bold">POWER SYSTEM</span>
@@ -916,10 +1069,12 @@
                 Battery / Power Arrangement
               </h3>
               <p class="text-body text-sm leading-relaxed mb-4">
-                The prototype includes a battery/power arrangement and visible external wiring. Exact supply voltage, current capacity and isolation details have not been assumed without measurement or documentation.
+                The prototype includes a battery/power arrangement and visible external wiring. Exact supply voltage,
+                current capacity and isolation details have not been assumed without measurement or documentation.
               </p>
             </div>
-            <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
+            <div
+              class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
               <span class="text-muted">Purpose</span>
               <span class="text-heading font-bold">POWER</span>
             </div>
@@ -928,8 +1083,12 @@
           <!-- Component 9: Motor Wiring & Connections -->
           <div class="p-6 rounded-2xl surface-card surface-card--interactive group flex flex-col justify-between">
             <div>
-              <div class="h-44 rounded-xl surface-well overflow-hidden mb-5 cursor-pointer" onclick="openLightbox('public/images/project/controller-electronics.jpg', 'Actual controller, shield and motor wiring')">
-                <img src="public/images/project/controller-electronics.jpg" alt="Controller, CNC shield and visible jumper wires in the actual prototype" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="h-44 rounded-xl surface-well overflow-hidden mb-5 cursor-pointer"
+                onclick="openLightbox('public/images/project/controller-electronics.jpg', 'Actual controller, shield and motor wiring')">
+                <img src="public/images/project/controller-electronics.jpg"
+                  alt="Controller, CNC shield and visible jumper wires in the actual prototype" loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               </div>
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="font-mono text-xs text-accent font-bold">CONNECTIONS</span>
@@ -939,10 +1098,12 @@
                 Motor Wiring &amp; Connections
               </h3>
               <p class="text-body text-sm leading-relaxed mb-4">
-                Visible jumper leads and motor harnesses link the shield and controller subassemblies. Final pin mapping and continuity require electrical verification.
+                Visible jumper leads and motor harnesses link the shield and controller subassemblies. Final pin mapping
+                and continuity require electrical verification.
               </p>
             </div>
-            <div class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
+            <div
+              class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between font-mono text-xs">
               <span class="text-muted">Purpose</span>
               <span class="text-heading font-bold">INTERCONNECTION</span>
             </div>
@@ -961,7 +1122,8 @@
           <div class="section-eyebrow">Section H // Engineering Roadmap</div>
           <h2 class="section-title">Project Development</h2>
           <p class="section-lead">
-            An undated development workflow from concept through integration and testing. The order is a project-stage guide, not a claim about when each activity occurred or its verified completion.
+            An undated development workflow from concept through integration and testing. The order is a project-stage
+            guide, not a claim about when each activity occurred or its verified completion.
           </p>
         </div>
 
@@ -969,98 +1131,128 @@
         <div class="relative timeline-track ml-4 sm:ml-32 space-y-8">
 
           <div class="relative pl-8 sm:pl-10">
-            <div class="timeline-marker absolute -left-[17px] top-1.5 w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold">01</div>
-            <div class="hidden sm:block absolute -left-32 top-2.5 font-mono text-xs font-bold text-emerald-tone">STAGE 01</div>
+            <div
+              class="timeline-marker absolute -left-[17px] top-1.5 w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold">
+              01</div>
+            <div class="hidden sm:block absolute -left-32 top-2.5 font-mono text-xs font-bold text-emerald-tone">STAGE
+              01</div>
             <div class="p-6 rounded-2xl surface-card">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <h3 class="font-outfit font-bold text-xl text-heading">Project Concept</h3>
                 <span class="badge-pill badge-emerald">WORKFLOW STEP</span>
               </div>
-              <p class="text-body text-sm leading-relaxed">Define the project need and the intended foam-cutting application.</p>
+              <p class="text-body text-sm leading-relaxed">Define the project need and the intended foam-cutting
+                application.</p>
             </div>
           </div>
 
           <div class="relative pl-8 sm:pl-10">
-            <div class="timeline-marker absolute -left-[17px] top-1.5 w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold">02</div>
-            <div class="hidden sm:block absolute -left-32 top-2.5 font-mono text-xs font-bold text-emerald-tone">STAGE 02</div>
+            <div
+              class="timeline-marker absolute -left-[17px] top-1.5 w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold">
+              02</div>
+            <div class="hidden sm:block absolute -left-32 top-2.5 font-mono text-xs font-bold text-emerald-tone">STAGE
+              02</div>
             <div class="p-6 rounded-2xl surface-card">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <h3 class="font-outfit font-bold text-xl text-heading">Research and Planning</h3>
                 <span class="badge-pill badge-emerald">WORKFLOW STEP</span>
               </div>
-              <p class="text-body text-sm leading-relaxed">Research suitable mechanical, motion-control and cutting approaches; document assumptions for later testing.</p>
+              <p class="text-body text-sm leading-relaxed">Research suitable mechanical, motion-control and cutting
+                approaches; document assumptions for later testing.</p>
             </div>
           </div>
 
           <div class="relative pl-8 sm:pl-10">
-            <div class="timeline-marker absolute -left-[17px] top-1.5 w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold">03</div>
-            <div class="hidden sm:block absolute -left-32 top-2.5 font-mono text-xs font-bold text-emerald-tone">STAGE 03</div>
+            <div
+              class="timeline-marker absolute -left-[17px] top-1.5 w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold">
+              03</div>
+            <div class="hidden sm:block absolute -left-32 top-2.5 font-mono text-xs font-bold text-emerald-tone">STAGE
+              03</div>
             <div class="p-6 rounded-2xl surface-card">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <h3 class="font-outfit font-bold text-xl text-heading">Mechanical CAD Design</h3>
                 <span class="badge-pill badge-emerald">WORKFLOW STEP</span>
               </div>
-              <p class="text-body text-sm leading-relaxed">Develop and review a digital design. Available CAD illustrations are shown separately from the photographed physical prototype.</p>
+              <p class="text-body text-sm leading-relaxed">Develop and review a digital design. Available CAD
+                illustrations are shown separately from the photographed physical prototype.</p>
             </div>
           </div>
 
           <div class="relative pl-8 sm:pl-10">
-            <div class="timeline-marker absolute -left-[17px] top-1.5 w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold">04</div>
-            <div class="hidden sm:block absolute -left-32 top-2.5 font-mono text-xs font-bold text-emerald-tone">STAGE 04</div>
+            <div
+              class="timeline-marker absolute -left-[17px] top-1.5 w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold">
+              04</div>
+            <div class="hidden sm:block absolute -left-32 top-2.5 font-mono text-xs font-bold text-emerald-tone">STAGE
+              04</div>
             <div class="p-6 rounded-2xl surface-card">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <h3 class="font-outfit font-bold text-xl text-heading">Component Selection</h3>
                 <span class="badge-pill badge-emerald">WORKFLOW STEP</span>
               </div>
-              <p class="text-body text-sm leading-relaxed">Select components for the controller, motors, mechanical movement and intended cutting system; verify model numbers from part markings.</p>
+              <p class="text-body text-sm leading-relaxed">Select components for the controller, motors, mechanical
+                movement and intended cutting system; verify model numbers from part markings.</p>
             </div>
           </div>
 
           <div class="relative pl-8 sm:pl-10">
-            <div class="timeline-marker absolute -left-[17px] top-1.5 w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold">05</div>
-            <div class="hidden sm:block absolute -left-32 top-2.5 font-mono text-xs font-bold text-accent">STAGE 05</div>
+            <div
+              class="timeline-marker absolute -left-[17px] top-1.5 w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold">
+              05</div>
+            <div class="hidden sm:block absolute -left-32 top-2.5 font-mono text-xs font-bold text-accent">STAGE 05
+            </div>
             <div class="p-6 rounded-2xl surface-card--highlight">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <h3 class="font-outfit font-bold text-xl text-heading">3D-Printed Part Development</h3>
                 <span class="badge-pill badge-accent">WORKFLOW STEP</span>
               </div>
-              <p class="text-body text-sm leading-relaxed">Develop and fit printed supports and rack components for the intended movement system.</p>
+              <p class="text-body text-sm leading-relaxed">Develop and fit printed supports and rack components for the
+                intended movement system.</p>
             </div>
           </div>
 
           <div class="relative pl-8 sm:pl-10">
-            <div class="timeline-marker absolute -left-[17px] top-1.5 w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold">06</div>
-            <div class="hidden sm:block absolute -left-32 top-2.5 font-mono text-xs font-bold text-accent">STAGE 06</div>
+            <div
+              class="timeline-marker absolute -left-[17px] top-1.5 w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold">
+              06</div>
+            <div class="hidden sm:block absolute -left-32 top-2.5 font-mono text-xs font-bold text-accent">STAGE 06
+            </div>
             <div class="p-6 rounded-2xl surface-card--highlight">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <h3 class="font-outfit font-bold text-xl text-heading">Mechanical Assembly</h3>
                 <span class="badge-pill badge-accent">WORKFLOW STEP</span>
               </div>
-              <p class="text-body text-sm leading-relaxed">Assemble and align the printed structure, motors, rack mechanism and cutting-wire supports.</p>
+              <p class="text-body text-sm leading-relaxed">Assemble and align the printed structure, motors, rack
+                mechanism and cutting-wire supports.</p>
             </div>
           </div>
 
           <div class="relative pl-8 sm:pl-10">
-            <div class="timeline-marker timeline-marker--pending absolute -left-[17px] top-1.5 w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold">07</div>
+            <div
+              class="timeline-marker timeline-marker--pending absolute -left-[17px] top-1.5 w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold">
+              07</div>
             <div class="hidden sm:block absolute -left-32 top-2.5 font-mono text-xs font-bold text-muted">STAGE 07</div>
             <div class="p-6 rounded-2xl surface-card">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <h3 class="font-outfit font-bold text-xl text-heading">Electronics Integration</h3>
                 <span class="badge-pill badge-neutral">WORKFLOW STEP</span>
               </div>
-              <p class="text-body text-sm leading-relaxed">Integrate and inspect controller, CNC shield, driver modules, motors, battery arrangement and wiring. Confirm connections before applying power.</p>
+              <p class="text-body text-sm leading-relaxed">Integrate and inspect controller, CNC shield, driver modules,
+                motors, battery arrangement and wiring. Confirm connections before applying power.</p>
             </div>
           </div>
 
           <div class="relative pl-8 sm:pl-10">
-            <div class="timeline-marker timeline-marker--pending absolute -left-[17px] top-1.5 w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold">08</div>
+            <div
+              class="timeline-marker timeline-marker--pending absolute -left-[17px] top-1.5 w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold">
+              08</div>
             <div class="hidden sm:block absolute -left-32 top-2.5 font-mono text-xs font-bold text-muted">STAGE 08</div>
             <div class="p-6 rounded-2xl surface-card">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <h3 class="font-outfit font-bold text-xl text-heading">Testing and Refinement</h3>
                 <span class="badge-pill badge-neutral">WORKFLOW STEP</span>
               </div>
-              <p class="text-body text-sm leading-relaxed">Verify each intended axis, wire-heating behavior and safe cutting operation experimentally before describing the system as fully functional.</p>
+              <p class="text-body text-sm leading-relaxed">Verify each intended axis, wire-heating behavior and safe
+                cutting operation experimentally before describing the system as fully functional.</p>
             </div>
           </div>
 
@@ -1082,21 +1274,37 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          <button type="button" class="team-work-card w-full text-left rounded-2xl surface-card surface-card--interactive overflow-hidden" onclick="openLightbox('public/images/project/team-working-on-prototype.jpg', 'Practical Prototype Development - A team member working on the mechanical assembly and electronic connections of the Foam Cutting 2-Axis Device in the college makerspace laboratory.')" aria-label="View larger photo: team member assembling and wiring the prototype">
-            <img src="public/images/project/team-working-on-prototype.jpg" alt="Team member adjusting wires on the foam cutting prototype at a makerspace workbench" width="960" height="1280" loading="lazy" decoding="async" class="team-work-image">
+          <button type="button"
+            class="team-work-card w-full text-left rounded-2xl surface-card surface-card--interactive overflow-hidden"
+            onclick="openLightbox('public/images/project/team-working-on-prototype.jpg', 'Practical Prototype Development - A team member working on the mechanical assembly and electronic connections of the Foam Cutting 2-Axis Device in the college makerspace laboratory.')"
+            aria-label="View larger photo: team member assembling and wiring the prototype">
+            <img src="public/images/project/team-working-on-prototype.jpg"
+              alt="Team member adjusting wires on the foam cutting prototype at a makerspace workbench" width="960"
+              height="1280" loading="lazy" decoding="async" class="team-work-image">
             <span class="block p-6 border-t border-[var(--border-subtle)]">
-              <span class="block font-mono text-[11px] text-accent uppercase tracking-wider mb-1.5 font-semibold">Practical Prototype Development</span>
+              <span
+                class="block font-mono text-[11px] text-accent uppercase tracking-wider mb-1.5 font-semibold">Practical
+                Prototype Development</span>
               <h3 class="font-outfit font-bold text-heading text-lg mb-2">Mechanical Assembly and Wiring</h3>
-              <span class="block text-body text-sm leading-relaxed">A team member working on the mechanical assembly and electronic connections of the Foam Cutting 2-Axis Device in the college makerspace laboratory.</span>
+              <span class="block text-body text-sm leading-relaxed">A team member working on the mechanical assembly and
+                electronic connections of the Foam Cutting 2-Axis Device in the college makerspace laboratory.</span>
             </span>
           </button>
 
-          <button type="button" class="team-work-card w-full text-left rounded-2xl surface-card surface-card--interactive overflow-hidden" onclick="openLightbox('public/images/project/team-working-on-prototype-electronics.jpg', 'Practical Prototype Development - A team member checking controller connections beside the foam cutting prototype in the college makerspace laboratory.')" aria-label="View larger photo: team member checking prototype electronics">
-            <img src="public/images/project/team-working-on-prototype-electronics.jpg" alt="Team member checking controller connections beside the foam cutting prototype in the makerspace" width="960" height="1280" loading="lazy" decoding="async" class="team-work-image">
+          <button type="button"
+            class="team-work-card w-full text-left rounded-2xl surface-card surface-card--interactive overflow-hidden"
+            onclick="openLightbox('public/images/project/team-working-on-prototype-electronics.jpg', 'Practical Prototype Development - A team member checking controller connections beside the foam cutting prototype in the college makerspace laboratory.')"
+            aria-label="View larger photo: team member checking prototype electronics">
+            <img src="public/images/project/team-working-on-prototype-electronics.jpg"
+              alt="Team member checking controller connections beside the foam cutting prototype in the makerspace"
+              width="960" height="1280" loading="lazy" decoding="async" class="team-work-image">
             <span class="block p-6 border-t border-[var(--border-subtle)]">
-              <span class="block font-mono text-[11px] text-accent uppercase tracking-wider mb-1.5 font-semibold">Practical Prototype Development</span>
+              <span
+                class="block font-mono text-[11px] text-accent uppercase tracking-wider mb-1.5 font-semibold">Practical
+                Prototype Development</span>
               <h3 class="font-outfit font-bold text-heading text-lg mb-2">Electronics Integration</h3>
-              <span class="block text-body text-sm leading-relaxed">A team member checking the controller connections alongside the prototype's two-axis rack mechanism in the makerspace laboratory.</span>
+              <span class="block text-body text-sm leading-relaxed">A team member checking the controller connections
+                alongside the prototype's two-axis rack mechanism in the makerspace laboratory.</span>
             </span>
           </button>
         </div>
@@ -1112,7 +1320,8 @@
           <div class="section-eyebrow">Section I // Visual Archives</div>
           <h2 class="section-title">Project Gallery</h2>
           <p class="section-lead">
-            This gallery presents the prototype and its component details. Team development photos are featured separately above. Select an available image to zoom and browse.
+            This gallery presents the prototype and its component details. Team development photos are featured
+            separately above. Select an available image to zoom and browse.
           </p>
         </div>
 
@@ -1122,8 +1331,10 @@
           <button class="gallery-filter-btn" data-filter="prototype" aria-pressed="false">COMPLETE PROTOTYPE</button>
           <button class="gallery-filter-btn" data-filter="mechanical" aria-pressed="false">MECHANICAL ASSEMBLY</button>
           <button class="gallery-filter-btn" data-filter="steppers" aria-pressed="false">STEPPER &amp; RACK</button>
-          <button class="gallery-filter-btn" data-filter="electronics" aria-pressed="false">CONTROLLER &amp; DRIVERS</button>
-          <button class="gallery-filter-btn" data-filter="drivers" aria-pressed="false">DRIVER MODULES (UNVERIFIED)</button>
+          <button class="gallery-filter-btn" data-filter="electronics" aria-pressed="false">CONTROLLER &amp;
+            DRIVERS</button>
+          <button class="gallery-filter-btn" data-filter="drivers" aria-pressed="false">DRIVER MODULES
+            (UNVERIFIED)</button>
           <button class="gallery-filter-btn" data-filter="power" aria-pressed="false">POWER &amp; WIRING</button>
           <button class="gallery-filter-btn" data-filter="printed" aria-pressed="false">3D-PRINTED DETAILS</button>
           <button class="gallery-filter-btn" data-filter="cad" aria-pressed="false">CAD &amp; DESIGN</button>
@@ -1132,9 +1343,15 @@
         <!-- Gallery Grid (6 balanced items) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="galleryGrid">
 
-          <div class="gallery-item rounded-2xl surface-card surface-card--interactive overflow-hidden group cursor-pointer" data-category="prototype" onclick="openLightbox('public/images/project/complete-prototype.jpg', 'Actual partially assembled FOAM CUTTING 2-AXIS DEVICE prototype')">
+          <div
+            class="gallery-item rounded-2xl surface-card surface-card--interactive overflow-hidden group cursor-pointer"
+            data-category="prototype"
+            onclick="openLightbox('public/images/project/complete-prototype.jpg', 'Actual partially assembled FOAM CUTTING 2-AXIS DEVICE prototype')">
             <div class="h-60 overflow-hidden relative surface-well">
-              <img src="public/images/project/complete-prototype.jpg" alt="Actual partially assembled FOAM CUTTING 2-AXIS DEVICE prototype, full view" loading="lazy" decoding="async" class="prototype-photo w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500">
+              <img src="public/images/project/complete-prototype.jpg"
+                alt="Actual partially assembled FOAM CUTTING 2-AXIS DEVICE prototype, full view" loading="lazy"
+                decoding="async"
+                class="prototype-photo w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-500">
             </div>
             <div class="p-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
               <div>
@@ -1145,9 +1362,15 @@
             </div>
           </div>
 
-          <div class="gallery-item rounded-2xl surface-card surface-card--interactive overflow-hidden group cursor-pointer" data-category="mechanical printed" onclick="openLightbox('public/images/project/cutting-wire-assembly.jpg', 'Actual prototype cutting wire support; heating is not verified')">
+          <div
+            class="gallery-item rounded-2xl surface-card surface-card--interactive overflow-hidden group cursor-pointer"
+            data-category="mechanical printed"
+            onclick="openLightbox('public/images/project/cutting-wire-assembly.jpg', 'Actual prototype cutting wire support; heating is not verified')">
             <div class="h-60 overflow-hidden relative surface-well">
-              <img src="public/images/project/cutting-wire-assembly.jpg" alt="Close detail of the actual printed cutting supports and visible wire; wire heating is unverified" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <img src="public/images/project/cutting-wire-assembly.jpg"
+                alt="Close detail of the actual printed cutting supports and visible wire; wire heating is unverified"
+                loading="lazy" decoding="async"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             </div>
             <div class="p-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
               <div>
@@ -1158,9 +1381,15 @@
             </div>
           </div>
 
-          <div class="gallery-item rounded-2xl surface-card surface-card--interactive overflow-hidden group cursor-pointer" data-category="electronics drivers" onclick="openLightbox('public/images/project/controller-electronics.jpg', 'Actual controller, CNC shield and driver modules; exact driver model is unverified')">
+          <div
+            class="gallery-item rounded-2xl surface-card surface-card--interactive overflow-hidden group cursor-pointer"
+            data-category="electronics drivers"
+            onclick="openLightbox('public/images/project/controller-electronics.jpg', 'Actual controller, CNC shield and driver modules; exact driver model is unverified')">
             <div class="h-60 overflow-hidden relative surface-well">
-              <img src="public/images/project/controller-electronics.jpg" alt="Actual Arduino-based controller board, CNC shield, driver modules and visible wires" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <img src="public/images/project/controller-electronics.jpg"
+                alt="Actual Arduino-based controller board, CNC shield, driver modules and visible wires" loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             </div>
             <div class="p-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
               <div>
@@ -1171,9 +1400,15 @@
             </div>
           </div>
 
-          <div class="gallery-item rounded-2xl surface-card surface-card--interactive overflow-hidden group cursor-pointer" data-category="power" onclick="openLightbox('public/images/project/power-wiring.jpg', 'Actual battery arrangement and visible wiring')">
+          <div
+            class="gallery-item rounded-2xl surface-card surface-card--interactive overflow-hidden group cursor-pointer"
+            data-category="power"
+            onclick="openLightbox('public/images/project/power-wiring.jpg', 'Actual battery arrangement and visible wiring')">
             <div class="h-60 overflow-hidden relative surface-well p-2 flex items-center justify-center">
-              <img src="public/images/project/power-wiring.jpg" alt="Battery pack, nearby control board and visible wire from the actual prototype" loading="lazy" decoding="async" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+              <img src="public/images/project/power-wiring.jpg"
+                alt="Battery pack, nearby control board and visible wire from the actual prototype" loading="lazy"
+                decoding="async"
+                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
             </div>
             <div class="p-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
               <div>
@@ -1184,9 +1419,15 @@
             </div>
           </div>
 
-          <div class="gallery-item rounded-2xl surface-card surface-card--interactive overflow-hidden group cursor-pointer" data-category="mechanical steppers printed" onclick="openLightbox('public/images/project/stepper-rack.jpg', 'Actual stepper motor and printed rack arrangement')">
+          <div
+            class="gallery-item rounded-2xl surface-card surface-card--interactive overflow-hidden group cursor-pointer"
+            data-category="mechanical steppers printed"
+            onclick="openLightbox('public/images/project/stepper-rack.jpg', 'Actual stepper motor and printed rack arrangement')">
             <div class="h-60 overflow-hidden relative surface-well">
-              <img src="public/images/project/stepper-rack.jpg" alt="28BYJ-48 motor and white toothed rack visible in the actual prototype" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <img src="public/images/project/stepper-rack.jpg"
+                alt="28BYJ-48 motor and white toothed rack visible in the actual prototype" loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             </div>
             <div class="p-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
               <div>
@@ -1197,9 +1438,15 @@
             </div>
           </div>
 
-          <div class="gallery-item rounded-2xl surface-card surface-card--interactive overflow-hidden group cursor-pointer" data-category="cad" onclick="openLightbox('public/images/project/solidworks-3d-assembly.png', '3D CAD Assembly – SOLIDWORKS')">
+          <div
+            class="gallery-item rounded-2xl surface-card surface-card--interactive overflow-hidden group cursor-pointer"
+            data-category="cad"
+            onclick="openLightbox('public/images/project/solidworks-3d-assembly.png', '3D CAD Assembly – SOLIDWORKS')">
             <div class="h-60 overflow-hidden relative surface-well p-2 flex items-center justify-center">
-              <img src="public/images/project/solidworks-3d-assembly.png" alt="SOLIDWORKS isometric 3D CAD assembly screenshot of the Foam Cutting 2-Axis Device" loading="lazy" decoding="async" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+              <img src="public/images/project/solidworks-3d-assembly.png"
+                alt="SOLIDWORKS isometric 3D CAD assembly screenshot of the Foam Cutting 2-Axis Device" loading="lazy"
+                decoding="async"
+                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
             </div>
             <div class="p-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
               <div>
@@ -1228,15 +1475,18 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <article class="p-7 rounded-2xl surface-card">
             <h3 class="font-outfit font-bold text-xl text-heading mb-2.5">Hands-on Engineering</h3>
-            <p class="text-body text-sm leading-relaxed">The project brings mechanical design, printed parts, motion components and controller electronics together as a learning exercise.</p>
+            <p class="text-body text-sm leading-relaxed">The project brings mechanical design, printed parts, motion
+              components and controller electronics together as a learning exercise.</p>
           </article>
           <article class="p-7 rounded-2xl surface-card">
             <h3 class="font-outfit font-bold text-xl text-heading mb-2.5">Accessible Prototyping Goal</h3>
-            <p class="text-body text-sm leading-relaxed">The team is exploring an approachable foam-cutting concept for a university Makerspace; cost and cutting performance have not yet been measured.</p>
+            <p class="text-body text-sm leading-relaxed">The team is exploring an approachable foam-cutting concept for
+              a university Makerspace; cost and cutting performance have not yet been measured.</p>
           </article>
           <article class="p-7 rounded-2xl surface-card">
             <h3 class="font-outfit font-bold text-xl text-heading mb-2.5">Expandable Design Study</h3>
-            <p class="text-body text-sm leading-relaxed">The photographed arrangement suggests two perpendicular directions of movement. Axis mapping and travel remain unverified on the assembled device.</p>
+            <p class="text-body text-sm leading-relaxed">The photographed arrangement suggests two perpendicular
+              directions of movement. Axis mapping and travel remain unverified on the assembled device.</p>
           </article>
         </div>
       </div>
@@ -1251,7 +1501,8 @@
           <div class="section-eyebrow">Section J // Practical Implementations</div>
           <h2 class="section-title">Applications</h2>
           <p class="section-lead">
-            A successfully developed and validated foam cutter could support educational, prototyping and design activities. These are potential applications, not results demonstrated by the current prototype.
+            A successfully developed and validated foam cutter could support educational, prototyping and design
+            activities. These are potential applications, not results demonstrated by the current prototype.
           </p>
         </div>
 
@@ -1259,79 +1510,98 @@
 
           <div class="p-6 rounded-2xl surface-card surface-card--interactive group">
             <div class="h-40 rounded-xl surface-well overflow-hidden mb-5 p-2 flex items-center justify-center">
-              <img src="assets/images/app-architectural.svg" alt="Architectural Models Fabrication" class="w-full h-full object-contain group-hover:scale-105 transition-transform">
+              <img src="assets/images/app-architectural.svg" alt="Architectural Models Fabrication"
+                class="w-full h-full object-contain group-hover:scale-105 transition-transform">
             </div>
             <div class="font-mono text-xs text-accent font-bold mb-1.5">SCALE MODELING</div>
             <h3 class="font-outfit font-bold text-xl text-heading mb-2 group-hover:text-accent transition-colors">
               Architectural Models
             </h3>
             <p class="text-body text-sm leading-relaxed">
-              After cutting accuracy and safe operation are validated, a future version could be explored for topography, building mockups and facade study models.
+              After cutting accuracy and safe operation are validated, a future version could be explored for
+              topography, building mockups and facade study models.
             </p>
           </div>
 
           <div class="p-6 rounded-2xl surface-card surface-card--interactive group">
             <div class="h-40 rounded-xl surface-well overflow-hidden mb-5 p-2 flex items-center justify-center">
-              <img src="assets/images/app-packaging.svg" alt="Custom Packaging Inserts" class="w-full h-full object-contain group-hover:scale-105 transition-transform">
+              <img src="assets/images/app-packaging.svg" alt="Custom Packaging Inserts"
+                class="w-full h-full object-contain group-hover:scale-105 transition-transform">
             </div>
             <div class="font-mono text-xs text-accent font-bold mb-1.5">INDUSTRIAL PACKAGING</div>
             <h3 class="font-outfit font-bold text-xl text-heading mb-2 group-hover:text-accent transition-colors">
               Packaging Prototypes
             </h3>
             <p class="text-body text-sm leading-relaxed">
-              Potential future use includes packaging-fit prototypes and protective inserts, subject to dimensional and material testing.
+              Potential future use includes packaging-fit prototypes and protective inserts, subject to dimensional and
+              material testing.
             </p>
           </div>
 
           <div class="p-6 rounded-2xl surface-card surface-card--interactive group">
             <div class="h-40 rounded-xl surface-well overflow-hidden mb-5 p-2 flex items-center justify-center">
-              <img src="assets/images/app-aerodynamics.svg" alt="Aerodynamic Airfoil Wing Sections" class="w-full h-full object-contain group-hover:scale-105 transition-transform">
+              <img src="assets/images/app-aerodynamics.svg" alt="Aerodynamic Airfoil Wing Sections"
+                class="w-full h-full object-contain group-hover:scale-105 transition-transform">
             </div>
             <div class="font-mono text-xs text-accent font-bold mb-1.5">AEROSPACE &amp; RC</div>
             <h3 class="font-outfit font-bold text-xl text-heading mb-2 group-hover:text-accent transition-colors">
               Model Making &amp; Wings
             </h3>
             <p class="text-body text-sm leading-relaxed">
-              If coordinated motion and the intended wire cutter are validated, the design could be evaluated for foam profiles used in model-making.
+              If coordinated motion and the intended wire cutter are validated, the design could be evaluated for foam
+              profiles used in model-making.
             </p>
           </div>
 
           <div class="p-6 rounded-2xl surface-card surface-card--interactive group">
             <div class="w-11 h-11 rounded-xl badge-accent flex items-center justify-center mb-5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
             </div>
             <div class="font-mono text-xs text-accent font-bold mb-1.5">ACADEMIC STEM</div>
             <h3 class="font-outfit font-bold text-xl text-heading mb-2 group-hover:text-accent transition-colors">
               Educational Projects
             </h3>
             <p class="text-body text-sm leading-relaxed">
-              The project can support discussion of mechanical design, stepper systems and controller integration; machine operation remains to be verified.
+              The project can support discussion of mechanical design, stepper systems and controller integration;
+              machine operation remains to be verified.
             </p>
           </div>
 
           <div class="p-6 rounded-2xl surface-card surface-card--interactive group">
-            <div class="w-11 h-11 rounded-xl badge-pill badge-neutral border-[var(--indigo-border)] text-indigo-tone flex items-center justify-center mb-5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+            <div
+              class="w-11 h-11 rounded-xl badge-pill badge-neutral border-[var(--indigo-border)] text-indigo-tone flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              </svg>
             </div>
             <div class="font-mono text-xs text-indigo-tone font-bold mb-1.5">CREATIVE ARTS</div>
             <h3 class="font-outfit font-bold text-xl text-heading mb-2 group-hover:text-indigo-tone transition-colors">
               Craft &amp; Signage Design
             </h3>
             <p class="text-body text-sm leading-relaxed">
-              Possible future experiments include foam lettering, display forms and simple sculpting blanks after safe cutting tests.
+              Possible future experiments include foam lettering, display forms and simple sculpting blanks after safe
+              cutting tests.
             </p>
           </div>
 
           <div class="p-6 rounded-2xl surface-card surface-card--interactive group">
             <div class="w-11 h-11 rounded-xl badge-emerald flex items-center justify-center mb-5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7C5 4 4 5 4 7z"/></svg>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7C5 4 4 5 4 7z" />
+              </svg>
             </div>
             <div class="font-mono text-xs text-emerald-tone font-bold mb-1.5">RAPID ERGONOMICS</div>
             <h3 class="font-outfit font-bold text-xl text-heading mb-2 group-hover:text-emerald-tone transition-colors">
               Foam Prototyping
             </h3>
             <p class="text-body text-sm leading-relaxed">
-              A validated build could be assessed for producing foam mockups and early ergonomic forms; no such cutting results are documented yet.
+              A validated build could be assessed for producing foam mockups and early ergonomic forms; no such cutting
+              results are documented yet.
             </p>
           </div>
 
@@ -1347,25 +1617,30 @@
         <div class="section-header">
           <div class="section-eyebrow section-eyebrow--amber">Verification Status</div>
           <h2 class="section-title">Current Limitations</h2>
-          <p class="section-lead">The available records show a partially assembled prototype, not a fully tested foam-cutting machine.</p>
+          <p class="section-lead">The available records show a partially assembled prototype, not a fully tested
+            foam-cutting machine.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <article class="p-6 rounded-2xl surface-card">
             <h3 class="font-outfit font-bold text-lg text-heading mb-2">Motion Incomplete</h3>
-            <p class="text-body text-sm leading-relaxed">X/Y travel, axis mapping and coordinated movement have not been verified on the assembled device.</p>
+            <p class="text-body text-sm leading-relaxed">X/Y travel, axis mapping and coordinated movement have not been
+              verified on the assembled device.</p>
           </article>
           <article class="p-6 rounded-2xl surface-card">
             <h3 class="font-outfit font-bold text-lg text-heading mb-2">Cutting Unverified</h3>
-            <p class="text-body text-sm leading-relaxed">Wire heating, temperature control and foam-cutting results are not established by the available photos or tests.</p>
+            <p class="text-body text-sm leading-relaxed">Wire heating, temperature control and foam-cutting results are
+              not established by the available photos or tests.</p>
           </article>
           <article class="p-6 rounded-2xl surface-card">
             <h3 class="font-outfit font-bold text-lg text-heading mb-2">Electronics Undocumented</h3>
-            <p class="text-body text-sm leading-relaxed">Exact controller and driver models, electrical ratings, pin assignments and verified wiring connections are not confirmed.</p>
+            <p class="text-body text-sm leading-relaxed">Exact controller and driver models, electrical ratings, pin
+              assignments and verified wiring connections are not confirmed.</p>
           </article>
           <article class="p-6 rounded-2xl surface-card">
             <h3 class="font-outfit font-bold text-lg text-heading mb-2">Evidence Is Limited</h3>
-            <p class="text-body text-sm leading-relaxed">Only one unique prototype photo and one CAD assembly render were available. Separate axis, component CAD and dated build-stage images were not supplied.</p>
+            <p class="text-body text-sm leading-relaxed">Only one unique prototype photo and one CAD assembly render
+              were available. Separate axis, component CAD and dated build-stage images were not supplied.</p>
           </article>
         </div>
       </div>
@@ -1380,7 +1655,8 @@
           <div class="section-eyebrow">Section K // Forward Vision</div>
           <h2 class="section-title">Future Scope</h2>
           <p class="section-lead">
-            Strategic engineering enhancements planned for subsequent development iterations to elevate machine autonomy, speed, and capabilities.
+            Strategic engineering enhancements planned for subsequent development iterations to elevate machine
+            autonomy, speed, and capabilities.
           </p>
         </div>
 
@@ -1392,7 +1668,8 @@
               Improved Automation
             </h3>
             <p class="text-body text-sm leading-relaxed">
-              Transitioning to dedicated GRBL/Marlin 32-bit CNC controllers with standalone SD card streaming and touch-screen pendant control for computer-free operation.
+              Transitioning to dedicated GRBL/Marlin 32-bit CNC controllers with standalone SD card streaming and
+              touch-screen pendant control for computer-free operation.
             </p>
           </div>
 
@@ -1402,7 +1679,8 @@
               Advanced CNC Control (4-Axis)
             </h3>
             <p class="text-body text-sm leading-relaxed">
-              Implementing independent dual vertical gantry control (X1-Y1 / X2-Y2) to cut tapered aerofoils, sweeps, and non-parallel 3D transition geometries.
+              Implementing independent dual vertical gantry control (X1-Y1 / X2-Y2) to cut tapered aerofoils, sweeps,
+              and non-parallel 3D transition geometries.
             </p>
           </div>
 
@@ -1412,7 +1690,8 @@
               Better Dimensional Accuracy
             </h3>
             <p class="text-body text-sm leading-relaxed">
-              Upgrading to NEMA 17 high-torque stepper motors with optical rotary encoder feedback and anti-backlash lead screw nuts for sub-millimeter precision.
+              Upgrading to NEMA 17 high-torque stepper motors with optical rotary encoder feedback and anti-backlash
+              lead screw nuts for sub-millimeter precision.
             </p>
           </div>
 
@@ -1422,7 +1701,8 @@
               Improved Mechanical Structure
             </h3>
             <p class="text-body text-sm leading-relaxed">
-              Fabricating a heavy-duty extruded aluminum chassis with dual linear rail MGN12 carriages and rigid corner gussets for vibration dampening.
+              Fabricating a heavy-duty extruded aluminum chassis with dual linear rail MGN12 carriages and rigid corner
+              gussets for vibration dampening.
             </p>
           </div>
 
@@ -1432,7 +1712,8 @@
               Additional Control &amp; Safety Features
             </h3>
             <p class="text-body text-sm leading-relaxed">
-              Closed-loop digital PID temperature feedback using an integrated thermistor, hardware emergency stop (E-Stop) interlock, smoke extraction hood, and wireless web telemetry monitoring.
+              Closed-loop digital PID temperature feedback using an integrated thermistor, hardware emergency stop
+              (E-Stop) interlock, smoke extraction hood, and wireless web telemetry monitoring.
             </p>
           </div>
 
@@ -1461,7 +1742,8 @@
               <span aria-hidden="true">KJ</span>
             </div>
             <h3 class="font-outfit font-bold text-xl text-heading mb-1">Krushna Jamdar</h3>
-            <div class="font-mono text-xs font-semibold text-accent mb-4 tracking-wider uppercase">Project Group Member</div>
+            <div class="font-mono text-xs font-semibold text-accent mb-4 tracking-wider uppercase">Project Group Member
+            </div>
             <div class="w-full text-muted text-xs border-t border-[var(--border-subtle)] pt-3 mt-auto">
               Department of Mechanical Engineering <br>
               <span class="text-body font-medium">Sanjivani University</span>
@@ -1474,7 +1756,8 @@
               <span aria-hidden="true">SK</span>
             </div>
             <h3 class="font-outfit font-bold text-xl text-heading mb-1">Samiksha Kale</h3>
-            <div class="font-mono text-xs font-semibold text-indigo-tone mb-4 tracking-wider uppercase">Project Group Member</div>
+            <div class="font-mono text-xs font-semibold text-indigo-tone mb-4 tracking-wider uppercase">Project Group
+              Member</div>
             <div class="w-full text-muted text-xs border-t border-[var(--border-subtle)] pt-3 mt-auto">
               Department of Mechanical Engineering <br>
               <span class="text-body font-medium">Sanjivani University</span>
@@ -1487,7 +1770,8 @@
               <span aria-hidden="true">SG</span>
             </div>
             <h3 class="font-outfit font-bold text-xl text-heading mb-1">Sanket Gujar</h3>
-            <div class="font-mono text-xs font-semibold text-emerald-tone mb-4 tracking-wider uppercase">Project Group Member</div>
+            <div class="font-mono text-xs font-semibold text-emerald-tone mb-4 tracking-wider uppercase">Project Group
+              Member</div>
             <div class="w-full text-muted text-xs border-t border-[var(--border-subtle)] pt-3 mt-auto">
               Department of Mechanical Engineering <br>
               <span class="text-body font-medium">Sanjivani University</span>
@@ -1500,7 +1784,8 @@
               <span aria-hidden="true">SJ</span>
             </div>
             <h3 class="font-outfit font-bold text-xl text-heading mb-1">Sujay Jamdar</h3>
-            <div class="font-mono text-xs font-semibold text-amber-tone mb-4 tracking-wider uppercase">Project Group Member</div>
+            <div class="font-mono text-xs font-semibold text-amber-tone mb-4 tracking-wider uppercase">Project Group
+              Member</div>
             <div class="w-full text-muted text-xs border-t border-[var(--border-subtle)] pt-3 mt-auto">
               Department of Mechanical Engineering <br>
               <span class="text-body font-medium">Sanjivani University</span>
@@ -1588,7 +1873,9 @@
           <div class="section-eyebrow">Section N // Technical Resources</div>
           <h2 class="section-title">Project Documentation</h2>
           <p class="section-lead">
-            Existing project files and design references are provided for review. Firmware, pin mappings and schematic drawings have not been verified against the photographed hardware; check them before connecting or powering components.
+            Existing project files and design references are provided for review. Firmware, pin mappings and schematic
+            drawings have not been verified against the photographed hardware; check them before connecting or powering
+            components.
           </p>
         </div>
 
@@ -1598,15 +1885,18 @@
           <!-- Doc 1 -->
           <div class="p-6 rounded-2xl surface-card flex flex-col justify-between">
             <div>
-              <div class="w-12 h-10 rounded-lg badge-accent flex items-center justify-center mb-4 font-mono font-bold text-xs">
+              <div
+                class="w-12 h-10 rounded-lg badge-accent flex items-center justify-center mb-4 font-mono font-bold text-xs">
                 JSON
               </div>
               <h3 class="font-outfit font-bold text-lg text-heading mb-1.5">Technical Data Sheet</h3>
               <p class="text-body text-xs leading-relaxed mb-5">
-                Existing project notes. Component values and movement details should be checked against the assembled hardware.
+                Existing project notes. Component values and movement details should be checked against the assembled
+                hardware.
               </p>
             </div>
-            <a href="assets/documents/project-specifications.json" download="foam-cutter-specifications.json" class="btn-doc">
+            <a href="assets/documents/project-specifications.json" download="foam-cutter-specifications.json"
+              class="btn-doc">
               DOWNLOAD JSON ↓
             </a>
           </div>
@@ -1614,15 +1904,18 @@
           <!-- Doc 2 -->
           <div class="p-6 rounded-2xl surface-card flex flex-col justify-between">
             <div>
-              <div class="w-12 h-10 rounded-lg badge-emerald flex items-center justify-center mb-4 font-mono font-bold text-xs">
+              <div
+                class="w-12 h-10 rounded-lg badge-emerald flex items-center justify-center mb-4 font-mono font-bold text-xs">
                 INO
               </div>
               <h3 class="font-outfit font-bold text-lg text-heading mb-1.5">Arduino Firmware</h3>
               <p class="text-body text-xs leading-relaxed mb-5">
-                Existing project firmware source. The pin assignments and heater control are not confirmed against the photographed controller or wiring.
+                Existing project firmware source. The pin assignments and heater control are not confirmed against the
+                photographed controller or wiring.
               </p>
             </div>
-            <a href="assets/documents/arduino_foam_cutter_firmware.ino" download="arduino_foam_cutter_firmware.ino" class="btn-doc btn-doc--emerald">
+            <a href="assets/documents/arduino_foam_cutter_firmware.ino" download="arduino_foam_cutter_firmware.ino"
+              class="btn-doc btn-doc--emerald">
               DOWNLOAD .INO ↓
             </a>
           </div>
@@ -1630,12 +1923,14 @@
           <!-- Doc 3 -->
           <div class="p-6 rounded-2xl surface-card flex flex-col justify-between">
             <div>
-              <div class="w-12 h-10 rounded-lg badge-pill badge-neutral border-[var(--indigo-border)] text-indigo-tone flex items-center justify-center mb-4 font-mono font-bold text-xs">
+              <div
+                class="w-12 h-10 rounded-lg badge-pill badge-neutral border-[var(--indigo-border)] text-indigo-tone flex items-center justify-center mb-4 font-mono font-bold text-xs">
                 IMG
               </div>
               <h3 class="font-outfit font-bold text-lg text-heading mb-1.5">Prototype Photo Archive</h3>
               <p class="text-body text-xs leading-relaxed mb-5">
-                See the photographed controller, shield, driver modules and wiring. This is a photo record, not a verified connection diagram.
+                See the photographed controller, shield, driver modules and wiring. This is a photo record, not a
+                verified connection diagram.
               </p>
             </div>
             <a href="#gallery" class="btn-doc btn-doc--indigo">
@@ -1652,14 +1947,17 @@
               <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
               <span>PROJECT FIRMWARE // UNVERIFIED FOR CURRENT HARDWARE</span>
             </div>
-            <button id="copyCodeBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 font-mono text-xs border border-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer">
+            <button id="copyCodeBtn" type="button"
+              class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 font-mono text-xs border border-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer">
               <span id="copyIcon">📋</span> <span id="copyText">COPY CODE</span>
             </button>
           </div>
           <div class="code-window-notice px-5 py-3 text-xs sm:text-sm">
-            This is the existing project source, not a verified controller configuration. Confirm its pin assignments and heater-control wiring against the actual hardware before use.
+            This is the existing project source, not a verified controller configuration. Confirm its pin assignments
+            and heater-control wiring against the actual hardware before use.
           </div>
-          <pre class="p-5 font-mono text-xs overflow-x-auto max-h-80 leading-relaxed"><code id="firmwareCodeBlock">Loading project firmware source…</code></pre>
+          <pre
+            class="p-5 font-mono text-xs overflow-x-auto max-h-80 leading-relaxed"><code id="firmwareCodeBlock">Loading project firmware source…</code></pre>
         </div>
 
       </div>
@@ -1674,7 +1972,9 @@
           <div class="section-eyebrow mx-auto">Project Summary</div>
           <h2 class="section-title !text-3xl sm:!text-4xl">Conclusion</h2>
           <p class="text-body text-base sm:text-lg leading-relaxed max-w-3xl mx-auto">
-            This Makerspace project is developing the FOAM CUTTING 2-AXIS DEVICE through mechanical design, printed parts, perpendicular rack-based movement and electronics integration. The prototype photograph records a real, partially assembled build; X/Y travel and wire heating remain to be tested and documented.
+            This Makerspace project is developing the FOAM CUTTING 2-AXIS DEVICE through mechanical design, printed
+            parts, perpendicular rack-based movement and electronics integration. The prototype photograph records a
+            real, partially assembled build; X/Y travel and wire heating remain to be tested and documented.
           </p>
           <a href="#prototype" class="btn-secondary mt-7">RETURN TO PROTOTYPE</a>
         </div>
@@ -1701,7 +2001,8 @@
               </div>
             </div>
             <p class="text-body text-xs leading-relaxed">
-              Department of Mechanical Engineering, Sanjivani University. Dedicated to advancing project-based engineering education and smart automation.
+              Department of Mechanical Engineering, Sanjivani University. Dedicated to advancing project-based
+              engineering education and smart automation.
             </p>
             <div class="font-mono text-xs text-muted">
               Project Category: Makerspace | CNC Automation
@@ -1712,10 +2013,14 @@
           <div class="space-y-3">
             <h4 class="font-mono text-xs font-bold text-accent uppercase tracking-wider">Project Group Members</h4>
             <ul class="space-y-2 text-xs font-mono text-body">
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span><span>Krushna Jamdar</span></li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span><span>Samiksha Kale</span></li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Sanket Gujar</span></li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Sujay Jamdar</span></li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span><span>Krushna
+                  Jamdar</span></li>
+              <li class="flex items-center gap-2"><span
+                  class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span><span>Samiksha Kale</span></li>
+              <li class="flex items-center gap-2"><span
+                  class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Sanket Gujar</span></li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Sujay
+                  Jamdar</span></li>
             </ul>
             <p class="text-[11px] text-muted pt-1">Mechanical Engineering Undergraduates</p>
           </div>
@@ -1781,16 +2086,22 @@
   <!-- ============================================================== -->
   <!-- LIGHTBOX MODAL (Image Zoom & Inspection)                       -->
   <!-- ============================================================== -->
-  <div id="lightboxModal" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-lg hidden items-center justify-center p-4">
-    <button id="lightboxClose" onclick="closeLightbox()" aria-label="Close lightbox" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-slate-800 text-white hover:bg-sky-500 hover:text-slate-950 flex items-center justify-center font-mono font-bold text-lg transition-colors z-20 cursor-pointer">
+  <div id="lightboxModal"
+    class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-lg hidden items-center justify-center p-4">
+    <button id="lightboxClose" onclick="closeLightbox()" aria-label="Close lightbox"
+      class="absolute top-5 right-5 w-10 h-10 rounded-full bg-slate-800 text-white hover:bg-sky-500 hover:text-slate-950 flex items-center justify-center font-mono font-bold text-lg transition-colors z-20 cursor-pointer">
       ✕
     </button>
-    <button id="lightboxPrev" type="button" aria-label="Previous gallery image" class="lightbox-nav absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-800 text-white hover:bg-sky-500 hover:text-slate-950 flex items-center justify-center text-2xl transition-colors z-20 cursor-pointer">‹</button>
-    <button id="lightboxNext" type="button" aria-label="Next gallery image" class="lightbox-nav absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-800 text-white hover:bg-sky-500 hover:text-slate-950 flex items-center justify-center text-2xl transition-colors z-20 cursor-pointer">›</button>
+    <button id="lightboxPrev" type="button" aria-label="Previous gallery image"
+      class="lightbox-nav absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-800 text-white hover:bg-sky-500 hover:text-slate-950 flex items-center justify-center text-2xl transition-colors z-20 cursor-pointer">‹</button>
+    <button id="lightboxNext" type="button" aria-label="Next gallery image"
+      class="lightbox-nav absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-800 text-white hover:bg-sky-500 hover:text-slate-950 flex items-center justify-center text-2xl transition-colors z-20 cursor-pointer">›</button>
 
     <div class="max-w-5xl w-full max-h-[90vh] flex flex-col items-center">
-      <div class="relative w-full flex items-center justify-center overflow-hidden rounded-2xl bg-slate-950 border border-slate-800 p-2">
-        <img id="lightboxImg" src="" alt="Expanded Preview" class="max-h-[75vh] w-auto max-w-full object-contain rounded-xl">
+      <div
+        class="relative w-full flex items-center justify-center overflow-hidden rounded-2xl bg-slate-950 border border-slate-800 p-2">
+        <img id="lightboxImg" src="" alt="Expanded Preview"
+          class="max-h-[75vh] w-auto max-w-full object-contain rounded-xl">
       </div>
       <div class="mt-4 text-center">
         <p id="lightboxCaption" class="font-outfit text-white text-base font-semibold"></p>
@@ -1800,11 +2111,15 @@
   </div>
 
   <!-- Back to Top Button -->
-  <button id="backToTopBtn" aria-label="Scroll back to top" class="fixed bottom-6 right-6 z-40 p-3 rounded-full surface-card text-accent hover:border-[var(--accent)] transition-all opacity-0 pointer-events-none transform translate-y-4 cursor-pointer">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+  <button id="backToTopBtn" aria-label="Scroll back to top"
+    class="fixed bottom-6 right-6 z-40 p-3 rounded-full surface-card text-accent hover:border-[var(--accent)] transition-all opacity-0 pointer-events-none transform translate-y-4 cursor-pointer">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
   </button>
 
   <!-- Interactive JavaScript Application -->
   <script src="script.js"></script>
 </body>
+
 </html>

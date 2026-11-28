@@ -23,7 +23,7 @@ function initThemeSwitcher() {
 
   const root = document.documentElement;
   const themeStatus = document.getElementById('themeStatus');
-  const storageKey = 'foam-cutter-theme';
+  const storageKey = 'foam-cutter-theme-v2';
   const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
   const themeColor = document.querySelector('meta[name="theme-color"]');
   let hasSavedPreference = root.dataset.themeSource === 'saved';
@@ -37,7 +37,7 @@ function initThemeSwitcher() {
     themeToggle.querySelector('[data-theme-icon="light"]').toggleAttribute('hidden', theme !== 'light');
     themeToggle.querySelector('[data-theme-icon="dark"]').toggleAttribute('hidden', theme !== 'dark');
 
-    if (themeColor) themeColor.content = theme === 'dark' ? '#070c1e' : '#f5f8fc';
+    if (themeColor) themeColor.content = theme === 'dark' ? '#0b1120' : '#e9e6df';
     window.dispatchEvent(new CustomEvent('foampalettechange', { detail: { theme } }));
 
     if (!savePreference) return;
@@ -59,7 +59,9 @@ function initThemeSwitcher() {
   });
 
   const handleSystemThemeChange = event => {
-    if (!hasSavedPreference) applyTheme(event.matches ? 'dark' : 'light', false);
+    if (!hasSavedPreference && root.dataset.themeSource === 'system') {
+      applyTheme(event.matches ? 'dark' : 'light', false);
+    }
   };
   if (typeof mediaQuery.addEventListener === 'function') {
     mediaQuery.addEventListener('change', handleSystemThemeChange);
@@ -70,8 +72,8 @@ function initThemeSwitcher() {
   window.addEventListener('storage', event => {
     if (event.key !== storageKey) return;
     hasSavedPreference = event.newValue === 'dark' || event.newValue === 'light';
-    root.dataset.themeSource = hasSavedPreference ? 'saved' : 'system';
-    applyTheme(hasSavedPreference ? event.newValue : mediaQuery.matches ? 'dark' : 'light', false);
+    root.dataset.themeSource = hasSavedPreference ? 'saved' : 'default';
+    applyTheme(hasSavedPreference ? event.newValue : 'light', false);
   });
 }
 
@@ -83,14 +85,20 @@ function initLazyImages() {
 }
 
 /* ====================================================================
-   1. BACKGROUND CYBER GRID CANVAS
+   1. SUBTLE TECHNICAL BACKDROP CANVAS
    ==================================================================== */
 function initCyberCanvas() {
   const canvas = document.getElementById('cyberCanvas');
   if (!canvas) return;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
   const ctx = canvas.getContext('2d');
-  let width, height;
-  let particles = [];
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let rafId = null;
+  const particles = [];
 
   function resize() {
     width = canvas.width = window.innerWidth;
@@ -99,24 +107,26 @@ function initCyberCanvas() {
   resize();
   window.addEventListener('resize', resize);
 
-  const particleCount = Math.min(width < 768 ? 25 : 50, 60);
+  const particleCount = Math.min(width < 768 ? 18 : 34, 40);
   for (let i = 0; i < particleCount; i++) {
     particles.push({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      radius: Math.random() * 1.5 + 0.8
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      radius: Math.random() * 1.2 + 0.7
     });
   }
 
   function draw() {
-    ctx.clearRect(0, 0, width, height);
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    const dotColor = isDark ? 'rgba(56, 189, 248, 0.22)' : 'rgba(15, 92, 122, 0.14)';
+    const lineRgb = isDark ? '56, 189, 248' : '15, 92, 122';
+    const maxLineAlpha = isDark ? 0.08 : 0.06;
 
-    ctx.strokeStyle = 'rgba(0, 240, 255, 0.03)';
+    ctx.clearRect(0, 0, width, height);
     ctx.lineWidth = 1;
 
-    // Draw particle network
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       p.x += p.vx;
@@ -127,7 +137,7 @@ function initCyberCanvas() {
       if (p.y < 0) p.y = height;
       if (p.y > height) p.y = 0;
 
-      ctx.fillStyle = 'rgba(0, 240, 255, 0.3)';
+      ctx.fillStyle = dotColor;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
       ctx.fill();
@@ -138,7 +148,7 @@ function initCyberCanvas() {
         const dy = p.y - p2.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < 130) {
-          ctx.strokeStyle = `rgba(0, 240, 255, ${0.12 * (1 - dist / 130)})`;
+          ctx.strokeStyle = `rgba(${lineRgb}, ${maxLineAlpha * (1 - dist / 130)})`;
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
@@ -146,9 +156,19 @@ function initCyberCanvas() {
         }
       }
     }
-    requestAnimationFrame(draw);
+    rafId = requestAnimationFrame(draw);
   }
+
   draw();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (!document.hidden && !rafId) {
+      draw();
+    }
+  });
 }
 
 /* ====================================================================
@@ -163,57 +183,41 @@ function initMobileMenu() {
 
   if (!menuBtn || !mobileMenu) return;
 
-  function toggleMenu() {
-    const isHidden = mobileMenu.classList.contains('hidden');
-    if (isHidden) {
-      mobileMenu.classList.remove('hidden');
-      hamburgerIcon.classList.add('hidden');
-      closeIcon.classList.remove('hidden');
-      menuBtn.setAttribute('aria-expanded', 'true');
-    } else {
-      mobileMenu.classList.add('hidden');
-      hamburgerIcon.classList.remove('hidden');
-      closeIcon.classList.add('hidden');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    }
+  function setMenuOpen(open) {
+    mobileMenu.classList.toggle('hidden', !open);
+    hamburgerIcon?.classList.toggle('hidden', open);
+    closeIcon?.classList.toggle('hidden', !open);
+    menuBtn.setAttribute('aria-expanded', String(open));
   }
 
-  menuBtn.addEventListener('click', toggleMenu);
+  menuBtn.addEventListener('click', () => {
+    setMenuOpen(mobileMenu.classList.contains('hidden'));
+  });
 
   links.forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMenu.classList.add('hidden');
-      hamburgerIcon.classList.remove('hidden');
-      closeIcon.classList.add('hidden');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    });
+    link.addEventListener('click', () => setMenuOpen(false));
   });
 
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
-      mobileMenu.classList.add('hidden');
-      hamburgerIcon.classList.remove('hidden');
-      closeIcon.classList.add('hidden');
-      menuBtn.setAttribute('aria-expanded', 'false');
+      setMenuOpen(false);
       menuBtn.focus();
     }
   });
 }
 
 /* ====================================================================
-   3. HEADER SCROLL DETECTION
+   3. HEADER SCROLL DETECTION & ACTIVE NAVIGATION
    ==================================================================== */
 function initHeaderScroll() {
   const header = document.getElementById('mainHeader');
   if (!header) return;
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
-  });
+  const update = () => {
+    header.classList.toggle('scrolled', window.scrollY > 24);
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
 }
 
 function initActiveNavigation() {
@@ -257,12 +261,10 @@ function initGalleryFilter() {
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => {
-        b.classList.remove('active', 'bg-cyan-500', 'text-black', 'font-bold');
-        b.classList.add('bg-slate-900', 'text-slate-300');
+        b.classList.remove('active');
         b.setAttribute('aria-pressed', 'false');
       });
-      btn.classList.add('active', 'bg-cyan-500', 'text-black', 'font-bold');
-      btn.classList.remove('bg-slate-900', 'text-slate-300');
+      btn.classList.add('active');
       btn.setAttribute('aria-pressed', 'true');
 
       const filter = btn.getAttribute('data-filter');
@@ -403,16 +405,22 @@ function initCodeCopy() {
   const codeBlock = document.getElementById('firmwareCodeBlock');
   const copyText = document.getElementById('copyText');
 
-  if (!copyBtn || !codeBlock) return;
+  if (!copyBtn || !codeBlock || !copyText) return;
 
   copyBtn.addEventListener('click', () => {
-    const textToCopy = codeBlock.textContent;
+    const textToCopy = codeBlock.textContent || '';
+    if (!navigator.clipboard) return;
     navigator.clipboard.writeText(textToCopy).then(() => {
-      copyText.textContent = 'COPIED!';
-      copyBtn.classList.add('text-emerald-400');
+      copyText.textContent = 'COPIED';
+      copyBtn.classList.add('text-emerald-400', 'border-emerald-500/40');
       setTimeout(() => {
         copyText.textContent = 'COPY CODE';
-        copyBtn.classList.remove('text-emerald-400');
+        copyBtn.classList.remove('text-emerald-400', 'border-emerald-500/40');
+      }, 2000);
+    }).catch(() => {
+      copyText.textContent = 'COPY FAILED';
+      setTimeout(() => {
+        copyText.textContent = 'COPY CODE';
       }, 2000);
     });
   });
@@ -425,7 +433,7 @@ function initBackToTop() {
   const backToTopBtn = document.getElementById('backToTopBtn');
   if (!backToTopBtn) return;
 
-  window.addEventListener('scroll', () => {
+  const update = () => {
     if (window.scrollY > 400) {
       backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
       backToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
@@ -433,7 +441,9 @@ function initBackToTop() {
       backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
       backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
     }
-  });
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
 
   backToTopBtn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });

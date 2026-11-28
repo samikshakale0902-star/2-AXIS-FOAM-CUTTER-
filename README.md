@@ -23,10 +23,10 @@ The photographed prototype is a partially assembled, two-axis rack-and-motor dev
 ## 👥 Project Team & Mentorship
 
 ### Project Group Members
-- **Krushna Jamdar** – Project Group Member (Department of Mechanical Engineering)
 - **Samiksha Kale** – Project Group Member (Department of Mechanical Engineering)
-- **Sanket Gujar** – Project Group Member (Department of Mechanical Engineering)
-- **Sujay Jamdar** – Project Group Member (Department of Mechanical Engineering)
+- **Krushna Jamdar** – Project Group Member (Department of Mechanical Engineering)
+
+  
 
 ### Faculty Guidance & Mentors
 - **Dr. Kiran Wakchaure** – Director – Projects, Sanjivani University
@@ -89,47 +89,3 @@ foam-cutting-3-axis-device/
         └── project-specifications.json      # Structured technical data sheet
 ```
 
----
-
-## 🚀 Running the Project Locally
-
-The website is engineered with pure standard web technologies (HTML5, CSS3, modern ES6+ JavaScript, and Three.js). No complex build tool or package manager installation is required.
-
-### Option 1: Direct File Opening
-Double-click `index.html` in your file explorer to open it directly in Google Chrome, Microsoft Edge, Mozilla Firefox, or Safari.
-
-### Option 2: Local HTTP Server (Python / PowerShell / Node)
-```powershell
-# Using Python
-python -m http.server 8000
-
-# Using Node (npx)
-npx serve .
-```
-Then navigate to: `http://localhost:8000`
-
----
-
-## 🌐 Publishing to GitHub Pages
-
-1. Initialize Git in the project directory:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: FOAM CUTTING 2-AXIS DEVICE website"
-   ```
-2. Create a public repository named `foam-cutting-3-axis-device` on GitHub:
-   ```bash
-   gh repo create foam-cutting-3-axis-device --public --source=. --remote=origin --push
-   ```
-3. Enable GitHub Pages:
-   - Navigate to **Settings** > **Pages** in the GitHub repository.
-   - Set **Source** to `Deploy from a branch` and select `main` / `/ (root)`.
-   - Your live website will be published at:
-     `https://<YOUR-GITHUB-USERNAME>.github.io/foam-cutting-3-axis-device/`
-
----
-
-## ⚖️ Academic Attribution
-Designed, developed, and documented for the **Makerspace Project Initiative**, Department of Mechanical Engineering, **Sanjivani University**.
-All rights reserved © 2026.

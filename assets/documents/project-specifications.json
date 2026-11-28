@@ -1,0 +1,26 @@
+{
+  "project_title": "DESIGN AND DEVELOPMENT OF A FOAM CUTTING 2-AXIS DEVICE",
+  "category": "Makerspace | Mechanical Engineering | CNC Automation",
+  "institution": "Sanjivani University",
+  "department": "Department of Mechanical Engineering",
+  "team_members": [
+    { "name": "Krushna Jamdar", "role": "Project Group Member" },
+    { "name": "Samiksha Kale", "role": "Project Group Member" },
+    { "name": "Sanket Gujar", "role": "Project Group Member" },
+    { "name": "Sujay Jamdar", "role": "Project Group Member" }
+  ],
+  "faculty_guidance": [
+    { "name": "Dr. Kiran Wakchaure", "designation": "Director – Projects, Sanjivani University" },
+    { "name": "Dr. Prathibha Sinha", "designation": "Faculty Mentor, Sanjivani University" },
+    { "name": "Dr. Vasudeo Singh Singar", "designation": "Faculty Mentor, Sanjivani University" },
+    { "name": "Dr. K. C. Bhosale", "designation": "Head of Department (HOD), Department of Mechanical Engineering, Sanjivani University" }
+  ],
+  "technical_parameters": {
+    "kinematics": "Two perpendicular axes (X and Y) shown in the photographed rack arrangement",
+    "microcontroller": "Photographed controller board model is unverified",
+    "actuators": "Two motors visible; one label is readable as 28BYJ-48 5VDC",
+    "drivers": "Plug-in modules and shield are visible; exact models and ratings are unverified",
+    "cutting_mechanism": "Thin wire visible; wire material and heating state are unverified",
+    "compatible_materials": ["Expanded Polystyrene (EPS)", "Extruded Polystyrene (XPS)", "Polyurethane Foam", "Thermocol"]
+  }
+}
